@@ -1276,7 +1276,8 @@
             <p>La zone du mouvement de base reste <b>invalidée</b>. Seules les <b>zones d’exécution annexes</b> sont exploitables, toujours sur les <b>structures hors trap</b>.</p>
           </div>
         </div>
-        <div class="fc-bubble warn">Zones annexes : <b>uniquement les structures hors trap</b>. Jamais de trade sur un trap, ni après un CISDCon, ni après un CISDRe.</div>
+        <div class="fc-bubble warn">Zones annexes : <b>uniquement les structures hors trap</b>. Aucun trade sur un trap, ni après un CISDCon, ni après un CISDRe, <b>tant que le prix ne nous fait que des traps</b>.</div>
+        <div class="fc-bubble"><b>NB :</b> un trap est effectif si le BOS nous montre que <b>le plus bas de la prochaine structure n’a pas été en OTE</b> (le plus haut, en baissier).</div>
 
         <div class="fc-sub" style="margin-top:18px;">la zone annexe est à surveiller · sortie du trap = début possible d’une nouvelle structure</div>
         <ol class="fc-seq">
@@ -1328,6 +1329,7 @@
           <li><b>Zone repérée</b></li>
           <li><b>AMD effectif</b></li>
         </ol>
+        <div class="fc-bubble"><b>NB :</b> un trap est effectif si le BOS nous montre que <b>le plus bas de la prochaine structure n’a pas été en OTE</b> (le plus haut, en baissier).</div>
         <div class="fc-bubble warn">Un trap moins impactant imbriqué est <b>dominé par le plus évident</b> : il recouvre le plus grand nombre de transactions de prix, donc le trap imbriqué fait partie de sa structure.</div>
         <div class="fc-ideal">
           <div class="fc-ih">le setup idéal</div>
@@ -1621,7 +1623,7 @@
         <div class="stat-row"><span class="k">Mouvement de base · W · L · BE</span><span class="v" id="statT_base">0·0·0</span></div>
         <div class="stat-row"><span class="k">Sous-mouvement de base · W · L · BE</span><span class="v" id="statT_sousbase">0·0·0</span></div>
         <div class="stat-row"><span class="k">Retracement de base · W · L · BE</span><span class="v" id="statT_retrbase">0·0·0</span></div>
-        <div class="stat-row"><span class="k">Sous-retracement · W · L · BE</span><span class="v" id="statT_sousretr">0·0·0</span></div>
+        <div class="stat-row"><span class="k">Reversal · W · L · BE</span><span class="v" id="statT_reversal">0·0·0</span></div>
         <div class="stat-row"><span class="k">Observations</span><span class="v" id="statObs">0</span></div>
       </section>
 
@@ -1841,7 +1843,7 @@
           <details class="rem-grp" open>
             <summary><span class="rem-ico">⏱</span>Plages horaires<span class="rem-n">3</span></summary>
             <div class="rem-grp-body">
-          <div class="reminder-red"><b>Rappel · tous actifs :</b> <b>ne jamais trader les jours fériés</b> : le marché est irrationnel.</div>
+          <div class="reminder-red"><b>Rappel · tous actifs :</b> <b>ne jamais trader les jours fériés</b> : le marché est irrationnel et <b>les zones sont fragiles</b>.</div>
           <div class="reminder-red" id="asiaReminder" style="display:none;">Rappel : ne jamais exécuter durant l'Asian session.</div>
           <div class="reminder-red" id="hoursReminder" style="display:none;"></div>
             </div>
@@ -1904,7 +1906,11 @@
             <summary><span class="rem-ico">📰</span>Narratif &amp; actualité<span class="rem-n">1</span></summary>
             <div class="rem-grp-body">
           <div class="reminder-red"><b>Rappel · tous actifs :</b> quand le prix vient <b>avec force</b> sur mes zones S&amp;D du mouvement de base <b>après qu'un narratif macro ou géopolitique a changé</b>, attention : il peut aller faire un <b>CISD</b>. C'est une <b>succession d'événements impactants</b>.</div>
-          <div class="reminder-red"><b>Timing d'exécution · calendrier fonda :</b> <b>jour férié</b> = pas de trade. <b>Jour à grande nouvelle</b> = je patiente : la nouvelle accélère le setup <b>à sa sortie</b>, pas avant. <b>Nouvelle semi-impactante</b> = j'exécute <b>en pleine session, au moins 2 h avant</b>.</div>
+          <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
+            • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
+            • <b>Peu impactant</b> (annonce éco ou nouvelle) : prix dans ma zone <b>2 h ou plus avant la sortie</b> → j'exécute ; <b>à moins de 2 h</b> → je patiente jusqu'à la sortie ; si le prix m'a <b>déjà donné mes confirmations</b> → j'attends la <b>réintégration</b>, peu importe le chiffre ; si rien de tout cela n'a eu lieu → je laisse le prix suivre son cours jusqu'à ce qu'il me permette d'exécuter.<br>
+            • <b>Impactant en pleine session</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
+            • <b>Impactant en pré-open</b> : j'attends que la volatilité s'estompe, <b>au moins 2 h</b>.</div>
             </div>
           </details>
           </div>
@@ -1970,22 +1976,14 @@
             <summary><span class="rem-ico">🔀</span>Types de retracement<span class="rem-n">2</span></summary>
             <div class="rem-grp-body">
           <div class="reminder" data-rt="base"><b>Retracement de base</b> : le setup idéal, qui suit la logique <b>AMD / ICT / SMC</b> (CHoCHRe, zone de S&amp;D délivrée en OTE, killzone).<br>
-            • Risque réparti en <b>3 lots 60 / 20 / 20</b> sur un compte à 1 % (70 / 15 / 15 à 1,5 %) : lot 1 = clôture à <b>1:1</b> (TradingView), lot 2 = <b>protection Asian</b>, lot 3 = suit le mouvement jusqu'au bout.<br>
-            • À <b>1:1</b> (TradingView) : clôture partielle avec le lot de 60 %. Je laisse tourner <b>tant que le P&amp;L de cette clôture est supérieur aux SL des deux lots de 20 %</b>, qui restent à leur place de départ.<br>
-            • Lot 3 : <b>BE au point d'entrée à 35 % du TP</b>, puis <b>SL à 35 % quand le prix arrive à 55 % du TP</b>. Si je suis face à une clôture Asian, je sors avec un lot de 20 %.<br>
+            • Risque réparti en <b>3 lots</b> (60 / 20 / 20 à 1 %, 70 / 15 / 15 à 1,5 %) : <b>un seul modèle de gestion selon le nombre de lots</b>, peu importe l'état du compte (voir « gestion du risque »).<br>
             • Target : le <b>50 % du fibo</b> du mouvement de tendance de base.</div>
-          <div class="reminder" data-rt="sous"><b>Sous-retracement</b> : si j'ai raté le retracement de base (CHoCHRe raté), je peux rentrer sur des <b>sous-retracements</b>. Mêmes concepts et même système d'exécution, mais <b>sans CHoCHRe</b> : je trade la <b>structure</b>, en <b>sous-tendance</b>.<br>
-            • Zones à <b>forte liquidation</b> : attention aux <b>traps</b>, suivre le flux, repérer les zones de S&amp;D.<br>
-            • Target : le <b>BOS</b>.<br>
-            • Risque en <b>3 lots 60 / 20 / 20</b>. À <b>1:1</b> (TradingView) : je sors (TP) avec le lot de 60 % et je mets les <b>2 lots de 20 % à BE</b> au point d'entrée.<br>
-            • Je suis ensuite la gestion : <b>SL à 35 %</b> quand le prix arrive à <b>55 % du TP</b>. Si je suis face à une <b>clôture Asian</b>, je sors avec un des lots de 20 %.</div>
-          <div class="reminder-red" data-rt="sous"><b>Restriction · sous-retracement :</b> <b>interdit de trader</b> si le prix a <b>déjà fait un CHOCHCon</b>.</div>
             </div>
           </details>
           <details class="rem-grp" open>
             <summary><span class="rem-ico">⏱</span>Plages horaires<span class="rem-n">4</span></summary>
             <div class="rem-grp-body">
-          <div class="reminder-red"><b>Rappel · tous actifs :</b> <b>ne jamais trader les jours fériés</b> : le marché est irrationnel.</div>
+          <div class="reminder-red"><b>Rappel · tous actifs :</b> <b>ne jamais trader les jours fériés</b> : le marché est irrationnel et <b>les zones sont fragiles</b>.</div>
           <div class="reminder-red"><b>Rappel or (XAUUSD) :</b> <b>ne jamais exécuter en Asie</b> sur le gold.</div>
           <div class="reminder-red" id="retrHoursReminder" style="display:none;"></div>
           <div class="reminder">Rappel : la zone libérée doit l'être <b>dans mes killzones</b>, avec une structure AMD repérée. Hors killzone : pas d'entrée.</div>
@@ -2004,11 +2002,9 @@
           <div class="reminder">Zone d'entrée : <b>OB ou FVG, jamais les deux</b>. Exécution identique au mouvement de tendance : zones repérées en M5 et réaction du prix sur la zone.</div>
           <div class="reminder"><b>Confirmation d'entrée :</b> si, après m'avoir donné mes confirmations, le prix ne revient pas dans ma zone de base, attendre un <b>échange de contrepartie de liquidité qui a clôturé</b>, puis rentrer.</div>
           <div class="reminder"><b>Zone d'exécution · retracement</b> <i>(référentiel : TradingView)</i><br>
-            • J'agis toujours en <b>premium</b> si j'ai raté mon <b>CHoCHRe</b>, ou s'il n'a délivré <b>aucune zone</b> (je passe alors sur des sous-retracements).<br>
-            • Si j'ai raté le setup de base, je vais chercher les <b>BOS</b>.
+            • J'agis toujours en <b>premium</b> si j'ai raté mon <b>CHoCHRe</b>, ou s'il n'a délivré <b>aucune zone</b>.<br>
           </div>
-          <div class="reminder-red" data-rt="sous"><b>Rappel sous-retracement :</b> je peux rentrer : à <b>1:1</b> (TradingView), je sors (TP) avec le <b>lot de 60 %</b> et je mets les <b>2 lots de 20 % à BE</b>.</div>
-          <div class="reminder-red" data-rt="base"><b>Rappel retracement de base :</b> 3 lots <b>60 / 20 / 20</b> : à <b>1:1</b> (TradingView), clôture partielle avec le lot de 60 % ; protection Asian avec un lot de 20 % ; le dernier lot suit le mouvement jusqu'au bout.</div>
+          <div class="reminder-red" data-rt="base"><b>Rappel retracement de base :</b> 3 lots : sortie du <b>gros lot à 1:1</b>, puis la gestion 3 lots (voir « gestion du risque »). Si mes conditions ne sont pas remplies, je laisse le prix suivre son cours.</div>
             </div>
           </details>
           <details class="rem-grp" open>
@@ -2022,13 +2018,6 @@
             3. Attendre que le prix libère un <b>FVG ou un OB</b>, dans mes killzones, avec une structure AMD repérée.<br>
             4. Aller chercher le <b>50 % du fibo du mouvement de tendance de base</b>.
           </div>
-          <div class="reminder" data-rt="sous"><b>Concept du sous-retracement</b><br>
-            1. <b>Confirmer la structure baissière</b> (ou haussière) par le <b>CHoCHRe</b>.<br>
-            2. <b>Observer la structure</b>.<br>
-            3. <b>Repérer les traps</b>.<br>
-            4. <b>Repérer les zones</b>.<br>
-            5. <b>Patienter et exécuter</b> : target le <b>BOS</b>.
-          </div>
             </div>
           </details>
           <details class="rem-grp" open>
@@ -2041,14 +2030,17 @@
             <summary><span class="rem-ico">🏁</span>Target<span class="rem-n">1</span></summary>
             <div class="rem-grp-body">
           <div class="reminder-red" data-rt="base"><b>Rappel target · retracement de base :</b> le target est le <b>50 % du fibo du mouvement de tendance de base</b>.</div>
-          <div class="reminder-red" data-rt="sous"><b>Rappel target · sous-retracement :</b> le target est le <b>BOS</b>.</div>
             </div>
           </details>
           <details class="rem-grp" open>
             <summary><span class="rem-ico">📰</span>Narratif &amp; actualité<span class="rem-n">1</span></summary>
             <div class="rem-grp-body">
           <div class="reminder-red"><b>Rappel · tous actifs :</b> quand le prix vient <b>avec force</b> sur mes zones S&amp;D du mouvement de base <b>après qu'un narratif macro ou géopolitique a changé</b>, attention : il peut aller faire un <b>CISD</b>. C'est une <b>succession d'événements impactants</b>.</div>
-          <div class="reminder-red"><b>Timing d'exécution · calendrier fonda :</b> <b>jour férié</b> = pas de trade. <b>Jour à grande nouvelle</b> = je patiente : la nouvelle accélère le setup <b>à sa sortie</b>, pas avant. <b>Nouvelle semi-impactante</b> = j'exécute <b>en pleine session, au moins 2 h avant</b>.</div>
+          <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
+            • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
+            • <b>Peu impactant</b> (annonce éco ou nouvelle) : prix dans ma zone <b>2 h ou plus avant la sortie</b> → j'exécute ; <b>à moins de 2 h</b> → je patiente jusqu'à la sortie ; si le prix m'a <b>déjà donné mes confirmations</b> → j'attends la <b>réintégration</b>, peu importe le chiffre ; si rien de tout cela n'a eu lieu → je laisse le prix suivre son cours jusqu'à ce qu'il me permette d'exécuter.<br>
+            • <b>Impactant en pleine session</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
+            • <b>Impactant en pré-open</b> : j'attends que la volatilité s'estompe, <b>au moins 2 h</b>.</div>
             </div>
           </details>
           </div>
@@ -2077,6 +2069,68 @@
           <div class="hint" id="retrHint"></div>
         </div>
 
+        <div id="setupRev" class="strat-block" style="display:none;">
+          <div class="section-label">reversal · système</div>
+          <div class="form-grid">
+            <div class="field"><label for="f_revType">Système du reversal <span class="req">*</span></label>
+              <select id="f_revType"><option value="">— choisir le système —</option><option value="retournement">Retournement · lot en 2</option><option value="continuation">Continuation · lot en 2</option><option value="retracement">Retracement · lot en 3</option></select></div>
+          </div>
+          <div class="hint" id="revHint">Chaque système a sa propre ligne à suivre et sa propre division de lots : choisis-en un pour afficher ses règles.</div>
+          <div class="section-label">reversal · règles à respecter</div>
+          <div class="reminder" data-rv="retournement"><b>Reversal · retournement (2 lots)</b><br>
+            1. <b>CISDRe</b> : attendre la <b>clôture en H1</b>.<br>
+            2. Que le prix fasse un <b>breaker block effectif</b> sur un <b>OB 5 étoiles</b>, en <b>killzone</b>.<br>
+            3. Attendre la <b>réintégration</b> dans la zone renversée.<br>
+            4. Aller chercher le <b>dernier sommet</b> ou le <b>dernier creux</b>, selon la tendance.<br>
+            5. Exécution dans un <b>bon timing</b>.</div>
+          <div class="reminder" data-rv="continuation"><b>Reversal · continuation (2 lots)</b><br>
+            1. <b>Breaker block</b> d'un <b>OB 5 étoiles</b> ayant <b>liquidé un trap</b>.<br>
+            2. <b>Réintégration</b>.<br>
+            3. Aller chercher le <b>dernier plus haut</b> ou le <b>dernier plus bas</b>, selon la tendance.</div>
+          <div class="reminder" data-rv="retracement"><b>Reversal · retracement (3 lots)</b><br>
+            1. <b>Breaker block</b> d'un <b>OB 5 étoiles</b> ayant <b>formé un trap</b>.<br>
+            2. <b>Réintégration</b>.<br>
+            3. Le prix <b>ne forme pas de zone de S&amp;D en OTE</b>.<br>
+            4. Être <b>en OTE global</b>.<br>
+            5. Aller chercher les <b>50 % du fibo</b>.</div>
+          <div class="reminder-red"><b>Rappel · tous actifs :</b> <b>ne jamais trader les jours fériés</b> : le marché est irrationnel et <b>les zones sont fragiles</b>.</div>
+          <div class="reminder-red"><b>Rappel or (XAUUSD) :</b> <b>ne jamais exécuter en Asie</b> sur le gold.</div>
+          <div class="reminder-red" id="revHoursReminder" style="display:none;"></div>
+          <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
+            • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
+            • <b>Peu impactant</b> (annonce éco ou nouvelle) : prix dans ma zone <b>2 h ou plus avant la sortie</b> → j'exécute ; <b>à moins de 2 h</b> → je patiente jusqu'à la sortie ; si le prix m'a <b>déjà donné mes confirmations</b> → j'attends la <b>réintégration</b>, peu importe le chiffre ; si rien de tout cela n'a eu lieu → je laisse le prix suivre son cours jusqu'à ce qu'il me permette d'exécuter.<br>
+            • <b>Impactant en pleine session</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
+            • <b>Impactant en pré-open</b> : j'attends que la volatilité s'estompe, <b>au moins 2 h</b>.</div>
+          <div class="reminder-red">Si mes conditions ne sont pas remplies : <b>je laisse le prix suivre son cours</b>, peu importe l'état du compte. Pas de FOMO.</div>
+          <div class="section-label">checklist reversal</div>
+          <div class="form-grid">
+            <div class="field" data-rv="retournement"><label>CISDRe validé avec clôture en H1 ?</label><select data-rvf="ret_cisd"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retournement"><label>Breaker block effectif sur un OB 5 étoiles, en killzone ?</label><select data-rvf="ret_bb"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retournement"><label>Réintégration dans la zone renversée ?</label><select data-rvf="ret_reint"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retournement"><label>Cible : dernier sommet / dernier creux selon la tendance ?</label><select data-rvf="ret_target"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retournement"><label>Exécution dans un bon timing (calendrier fonda) ?</label><select data-rvf="ret_timing"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="continuation"><label>Breaker block d'un OB 5 étoiles ayant liquidé un trap ?</label><select data-rvf="con_bb"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="continuation"><label>Réintégration ?</label><select data-rvf="con_reint"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="continuation"><label>Cible : dernier plus haut / plus bas selon la tendance ?</label><select data-rvf="con_target"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="continuation"><label>Exécution dans un bon timing (calendrier fonda) ?</label><select data-rvf="con_timing"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retracement"><label>Breaker block d'un OB 5 étoiles ayant formé un trap ?</label><select data-rvf="rtr_bb"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retracement"><label>Réintégration ?</label><select data-rvf="rtr_reint"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retracement"><label>Le prix ne forme pas de zone de S&amp;D en OTE ?</label><select data-rvf="rtr_nozone"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retracement"><label>Être en OTE global ?</label><select data-rvf="rtr_ote"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retracement"><label>Cible : 50 % du fibo ?</label><select data-rvf="rtr_target"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            <div class="field" data-rv="retracement"><label>Exécution dans un bon timing (calendrier fonda) ?</label><select data-rvf="rtr_timing"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+          </div>
+          <div class="section-label">zone &amp; killzone</div>
+          <div class="form-grid">
+            <div class="field"><label>Killzone d'entrée</label><select data-rvf="kz"><option value="">— choisir —</option><option value="asie">Asie</option><option value="londres">Londres</option><option value="us">US</option></select></div>
+            <div class="field"><label>Heure d'entrée <span class="hint" style="display:inline;">(facultatif)</span></label><input type="text" data-rvf="time" placeholder="ex : 14:35"></div>
+          </div>
+          <div class="section-label">autres détails setup</div>
+          <div class="form-grid full">
+            <div class="field"><textarea data-rvf="other" placeholder="tout ce qui n'est pas couvert par la checklist ci-dessus..."></textarea></div>
+          </div>
+        </div>
+
         <div id="setupCustom" class="strat-block" style="display:none;">
           <div class="section-label">détails de la stratégie</div>
           <div class="form-grid full">
@@ -2102,17 +2156,15 @@
         <div id="lotBlock">
           <div class="section-label">rappel lot — division du risque</div>
           <div class="seg" id="lotTabs" style="margin-bottom:10px;">
-            <button type="button" data-lm="tendance">Mouvement de tendance</button>
-            <button type="button" data-lm="retrbase">Retracement de base</button>
-            <button type="button" data-lm="sous">Sous-retracement</button>
+            <button type="button" data-lm="tendance">2 lots (tendance / reversal)</button>
+            <button type="button" data-lm="retrbase">3 lots (retracement)</button>
           </div>
           <div id="lotPanel"></div>
         </div>
         <div id="riskBlock" style="display:none;">
           <div class="section-label">gestion du risque — rappels selon l'état du compte</div>
           <div id="retrRRWrap" style="display:none;">
-            <div class="reminder" data-rt="base"><b>Retracement de base :</b> 3 lots <b>60 / 20 / 20</b>. À <b>1:1</b> (TradingView), clôture partielle avec le lot de 60 %, je laisse tourner tant que son P&amp;L est <b>supérieur aux SL des 2 lots de 20 %</b> (qui restent à leur place). Protection Asian : je sors avec un lot de 20 %. Le dernier lot suit la gestion (BE à 35 % du TP, SL à 35 % à 55 % du TP).</div>
-            <div class="reminder" data-rt="sous"><b>Sous-retracement :</b> le RR n'est plus pris en compte. <b>La protection avant tout, peu importe le R</b> : dès que le prix atteint le <b>1:1</b> (TradingView) : <b>TP du lot de 60 %</b> et <b>les 2 lots de 20 % à BE</b> immédiatement. Le modèle de gestion du risque dépend de l'<b>état du compte</b>, comme sur les mouvements de base.</div>
+            
             <div class="reminder-red"><b>Rappel retracement :</b> la <b>tendance de base primera toujours</b>. Toujours <b>diviser son risque</b> et <b>se protéger</b> : c'est une <b>zone à forte probabilité de liquidation</b>.</div>
             <div style="display:none;">
               <input type="number" id="rt_rr">
@@ -2440,6 +2492,7 @@
 (function(){
   "use strict";
 
+  function noAcc(x){ return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   var MONTHS_FR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 
   // Fallback auto-agrandissement pour les navigateurs sans field-sizing
@@ -2452,11 +2505,15 @@
   });
   var STATUS_LABEL = {gagnant:"Gagnant", perdant:"Perdant", en_cours:"En cours", breakeven:"BE point d'entrée", be35:"BE 35%", cloture_gagnante:"Clôture manuelle gagnante", cloture_perdante:"Clôture manuelle perdante", cloture_main:"Clôture manuelle", observation:"Observation", tp11:"TP 1:1 TradingView retracement"};
   var CLOT_SUB = { asian:"Protection Asian", p35:"35 %" };
-  var RETR_TYPE_LABEL = { base:"Retracement de base", sous:"Sous-retracement" };
+  var RETR_TYPE_LABEL = { base:"Retracement de base", sous:"Sous-retracement (ancien)" };
+  var REV_LABEL = { retournement:"Retournement · 2 lots", continuation:"Continuation · 2 lots", retracement:"Retracement · 3 lots" };
+  var MGMT2 = "gros lot / petit lot ; approche de l'Asie sans 35 % du TP : clôture du gros lot si 15 % du TP atteints (SL au départ) ; 35 % atteints et BE avant l'Asie : sortie du gros lot ; 55 % du TP : BE à 35 % si pas de nouvelle zone de S&D ; à BE point d'entrée avec les 2 lots en pleine session Londres/US et nouvelle : sortie du gros lot";
+  var MGMT3 = "sortie du gros lot à 1:1 ; proche de l'Asie sans 1:1 ni 35 % : clôture du gros lot si 15 % du TP atteints (SL au départ) ; 55 % du TP : BE de 35 % avec les 2 lots restants (zones de S&D ignorées) ; à BE point d'entrée avec les 3 lots en pleine session Londres/US et nouvelle : sortie du gros lot, puis, si les 2 lots restants sont à BE, sortie avec un seul des deux";
   function retrMgmtText(t){
+    if(t && t.sdMode === "reversal") return (REV_LABEL[t.revType] || "Reversal") + " : " + (t.revType === "retracement" ? MGMT3 : MGMT2);
     var k = t && t.retrType;
-    if(k === "sous") return "Sous-retracement : 3 lots 60/20/20 ; à 1:1 (TradingView) TP du lot de 60 % et 2 lots de 20 % à BE ; SL 35 % à 55 % du TP ; clôture Asian avec un lot de 20 %";
-    if(k === "base") return "Retracement de base : 3 lots 60/20/20 ; clôture à 1:1 sur TradingView (lot 60 %), protection Asian (lot 20 %), dernier lot suit jusqu'au bout";
+    if(k === "sous") return "Sous-retracement (ancien modèle) : 3 lots 60/20/20";
+    if(k === "base") return "Retracement de base : 3 lots : " + MGMT3;
     return "Lots divisés (type de retracement non précisé)";
   }
   var FINAL_LABEL = { be:"BE point d'entrée", sl:"SL", be35:"BE 35 %", tp:"TP" };
@@ -3321,7 +3378,7 @@
     $("statBe35").textContent = be35n + " · " + be35tp;
     $("statObs").textContent = obsCount;
     var lc = { tp:0, c11:0, asian:0, c35:0, be:0, be35:0, sl:0 };
-    var byType = { base:[0,0,0], sousbase:[0,0,0], retrbase:[0,0,0], sousretr:[0,0,0] };
+    var byType = { base:[0,0,0], sousbase:[0,0,0], retrbase:[0,0,0], reversal:[0,0,0] };
     monthTrades.forEach(function(t){
       if(hasLots(t)) t.lots.forEach(function(l){ if(l.o && lc[l.o] !== undefined) lc[l.o]++; });
       var k = mtKeyOf(t), oc = outcomeOf(t);
@@ -3517,8 +3574,9 @@
                   item("État du compte", t.riskState && RISK_STATES[t.riskState] ? RISK_STATES[t.riskState].label : ""),
                   item("Modèle de risque", t.riskState && RISK_STATES[t.riskState] ? RISK_MODEL_NAME[RISK_STATES[t.riskState].model] : ""),
                   item("RR du trade (retracement)", (t.retrRR !== undefined && t.retrRR !== null && t.retrRR !== "") ? t.retrRR : ""),
-                  item("Gestion du risque", (sdModeOf(t) === "retracement") ? retrMgmtText(t) : ""),
+                  item("Gestion du risque", (sdModeOf(t) === "retracement" || sdModeOf(t) === "reversal") ? retrMgmtText(t) : ""),
                   (sdModeOf(t) === "retracement") ? item("Type de retracement", RETR_TYPE_LABEL[t.retrType] || "") : "",
+                  (sdModeOf(t) === "reversal") ? item("Système du reversal", REV_LABEL[t.revType] || "") : "",
                   (sdModeOf(t) === "tendance") ? item("Type de mouvement", BASE_TYPES[t.baseType] || "") : "" ]);
     }
     if(t.setup){
@@ -3663,7 +3721,7 @@
                     ote:"s_ote", target:"s_target", other:"s_other", rHorsAsie:"r_horsAsie", rReintAsie:"r_reintAsie", rCisd:"r_cisd", rMitig:"r_mitig", rLiq:"r_liq", rKzUs:"r_kzUs", rEntry:"r_entry" };
   var SD_PAIRS = ["XAUUSD","GBPUSD","EURUSD","NASDAQ"];
   // sous-stratégies de S&D : mouvement de tendance (mouvements de base) et retracement
-  var SD_MODES = { tendance:"Mouvement de tendance", retracement:"Retracement" };
+  var SD_MODES = { tendance:"Mouvement de tendance", retracement:"Retracement", reversal:"Reversal" };
   var SD_MODE_SUB = { tendance:"Mouvements de base", retracement:"Petits RR · SMC / ICT · AMD" };
   var RR_MIN = 1.5;
   var RETR_IDS = { trap:"rt_trap", choch:"rt_choch", amd:"rt_amd", zone:"rt_zone", ote:"rt_ote", elem:"rt_elem", m5:"rt_m5", react:"rt_react", fibo:"rt_fibo", dir:"rt_dir", kz:"rt_kz", time:"rt_time", other:"rt_other" };
@@ -3677,7 +3735,7 @@
     var s = ((t && t.strategy) || "").trim();
     var m = sdModeOf(t);
     var mk = mtKeyOf(t);
-    return (s === SD_NAME && m && SD_MODES[m]) ? s + " · " + (mk ? MT[mk].label : SD_MODES[m]) : s;
+    return (s === SD_NAME && m && SD_MODES[m]) ? s + " · " + (mk ? (MT[mk] || MT_LEGACY[mk] || { label: SD_MODES[m] }).label : SD_MODES[m]) : s;
   }
   var NO_ASIA_KZ = ["GBPUSD","EURUSD"];
   var ASIA_REMINDER_PAIRS = ["NASDAQ","GBPUSD","EURUSD"];
@@ -3807,19 +3865,36 @@
     if(isNaN(r) || r <= 0) r = num(state.account.risk);
     return r > 0 ? r : 1;
   }
-  function lotKindOfKey(k){ return (k === "retrbase" || k === "sousretr") ? "retr" : "tendance"; }
+  function revSys(){ return sdMode() === "reversal" ? $("f_revType").value : ""; }
+  function lotKindOfKey(k){ if(k === "reversal") return revSys() === "retracement" ? "retr" : "tendance"; return k === "retrbase" ? "retr" : "tendance"; }
   function lotRolesOfKey(k){
-    if(k === "retrbase") return ["clôture à 1:1 (TradingView)","protection Asian","suit jusqu'au bout"];
-    if(k === "sousretr") return ["sortie à 1:1 (TradingView)","protection Asian","suit (SL 35 % à 55 % du TP)"];
-    return ["gros risque","petit risque"];
+    if(lotKindOfKey(k) === "retr") return ["gros lot · sortie à 1:1","lot 2","lot 3"];
+    return ["gros lot","petit lot"];
+  }
+  // un seul modèle de gestion, selon le nombre de lots, peu importe l'état du compte
+  function lotMgmtList(n){
+    var a = n === 3 ? [
+      ["1:1","be","Le prix arrive à <b>1:1 du gros lot</b> : je <b>sors avec le gros lot</b>."],
+      ["Asian","asie","Proche de l'<b>Asie</b> sans avoir atteint le 1:1 du gros lot ni les <b>35 % du TP</b> (BE) : je <b>clôture le gros lot</b> si le prix a atteint au moins <b>15 % du TP</b> et je laisse tourner les autres avec les <b>SL au départ</b>."],
+      ["55 %","be","Le prix atteint <b>55 % du TP</b> : je me place à <b>BE de 35 %</b> avec les <b>2 lots restants</b>. Ici je <b>ne tiens pas compte des zones de S&amp;D</b> créées conformes à mon mouvement : elles <b>liquident fort</b>."]
+    ] : [
+      ["Asian","asie","Trade en cours à l'approche de l'<b>Asie</b> sans avoir atteint les <b>35 % du TP</b> (BE au point d'entrée) : si le prix a atteint <b>15 % du TP</b>, je <b>clôture une partie avec le gros lot</b>, je laisse tourner avec le <b>petit lot</b> et le <b>SL reste au point de départ</b>."],
+      ["35 %","be","Le prix a atteint les <b>35 % du TP</b> et je suis à <b>BE (point d'entrée) avant l'Asie</b> : je <b>sors avec le gros lot</b> et je laisse tourner avec le <b>SL au point d'entrée</b>."],
+      ["55 %","be","Le prix arrive à <b>55 % du TP</b> : je me mets à <b>BE à 35 % du TP</b> si le prix <b>ne délivre pas de nouvelle zone de S&amp;D</b> en progressant."]
+    ];
+    a.push(n === 3
+      ? ["News","news","À <b>BE au point d'entrée avec les 3 lots</b> en pleine session <b>Londres ou US</b> et qu'une <b>nouvelle survient</b> : je <b>sors avec le gros lot</b>. Si je suis à BE au point d'entrée avec <b>les 2 lots restants</b> : je <b>sors avec un seul des deux lots</b>."]
+      : ["News","news","À <b>BE au point d'entrée avec les 2 lots</b> en pleine session <b>Londres ou US</b> et qu'une <b>nouvelle survient</b> : je <b>sors avec le gros lot</b>."]);
+    a.push(["Règle","news","Si mes conditions ne sont pas remplies : <b>je laisse le prix suivre son cours</b>, <b>peu importe l'état du compte</b>."]);
+    return a;
   }
   function renderLot(){
     var panel = $("lotPanel"); if(!panel || !state) return;
-    var auto = sdMode() === "retracement" ? (retrType() === "sous" ? "sous" : "retrbase") : "tendance";
+    var auto = (sdMode() === "retracement" || (sdMode() === "reversal" && revSys() === "retracement")) ? "retrbase" : "tendance";
     var mode = lotModeView || auto;
     document.querySelectorAll("#lotTabs button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-lm") === mode); });
     var r = curRisk();
-    var key = mode === "sous" ? "sousretr" : (mode === "retrbase" ? "retrbase" : "base");
+    var key = mode === "retrbase" ? "retrbase" : "base";
     var sh = lotShares(lotKindOfKey(key), r), n = sh.length, roles = lotRolesOfKey(key);
     var bal = accStats(state).balance;
     var amts = sh.map(function(p){ return bal > 0 ? bal * r * p / 10000 : null; });
@@ -3835,32 +3910,14 @@
         (lot !== null ? '<br>Lot : <b style="color:var(--text)">' + lot.toFixed(2) + '</b>' : '') + '</div></div>';
     }
     var h = '<div class="lot-card"><div class="lot-meta">Risque du trade : <b>' + fmtLotPct(r) + ' %</b> · répartition <b>' + sh.join(" / ") + '</b> · ' +
-      ({ tendance:'mouvement de base / sous-mouvement de base', retrbase:'retracement de base', sous:'sous-retracement' })[mode] + '</div>';
+      ({ tendance:'2 lots (mouvements de base, reversal retournement / continuation)', retrbase:'3 lots (retracement de base, reversal retracement)' })[mode] + '</div>';
     h += '<div class="lot-grid" style="--n:' + n + '">' + sh.map(function(p, i){
       return box(i === 0 ? "big" : "", "Lot " + (i + 1) + " · " + roles[i], p, r * p / 100, amts[i], sizes ? sizes[i] : null);
     }).join("") + '</div>';
     h += '<ul class="risk-list">';
     var L = function(tag, cls, txt, sub){ h += '<li><span class="rk-tag ' + cls + '">' + tag + '</span><span>' + txt + (sub ? '<span class="rk-sub">' + sub + '</span>' : '') + '</span></li>'; };
     var m = function(a){ return a !== null ? ' (≈ <b>' + escapeHtml(fmtMoney(a)) + '</b>)' : ''; };
-    if(mode === "tendance"){
-      L("Asian","asie","Trade encore en cours durant l'<b>Asian</b> → <b>clôture partielle du lot au plus gros risque</b> (lot 1).",
-        "Si le P&amp;L de cette clôture est <b>inférieur au SL du petit lot</b>" + m(amts[1]) + " → <b>fermer toutes les positions</b>.");
-      L("35 %","be","Profit à <b>35 % du TP</b> → <b>clôture partielle du lot au plus petit risque</b> (lot 2).");
-    } else if(mode === "retrbase"){
-      var s20 = (amts[1] !== null) ? amts[1] + amts[2] : null;
-      L("1:1","be","À <b>1:1</b> (TradingView) : <b>clôture partielle avec le lot 1 (" + sh[0] + " %)</b>.",
-        "Je laisse tourner tant que le P&amp;L de cette clôture est <b>supérieur aux SL des deux lots de " + sh[1] + " %</b>" + m(s20) + ". Après cette clôture, les SL restent à leur place de départ.");
-      L("Asian","asie","Si le prix m'amène à une <b>clôture Asian</b> : je sors avec le <b>lot 2 (" + sh[1] + " %)</b>.");
-      L("Suivi","be","<b>Lot 3 (" + sh[2] + " %)</b> suit le mouvement jusqu'au bout : <b>BE au point d'entrée à 35 % du TP</b>, puis <b>SL à 35 % quand le prix arrive à 55 % du TP</b>.",
-        "Si l'Asian clôture n'est pas encore faite, j'applique quand même ces BE ; face à une situation de clôture Asian, je sors avec le lot adéquat (" + sh[1] + " %) et je sécurise.");
-      L("Base","news","Retracement de base : target <b>50 % du fibo</b>.");
-    } else {
-      L("1:1","be","À <b>1:1</b> (TradingView) : je sors (TP) avec le <b>lot 1 (" + sh[0] + " %)</b> et je mets les <b>lots 2 et 3 (" + sh[1] + " % / " + sh[2] + " %) à BE</b> au point d'entrée.",
-        "Si je n'ai pas eu l'occasion d'exécuter au bon prix : me référer à ma <b>zone d'exécution sur TradingView</b> (référentiel) pour observer le <b>1:1 sur TradingView</b>.");
-      L("Suivi","be","Je suis la gestion : <b>SL à 35 %</b> quand le prix arrive à <b>55 % du TP</b>.");
-      L("Asian","asie","Si je suis face à une <b>clôture Asian</b> : je sors avec <b>un des lots de " + sh[1] + " %</b>.");
-      L("Sous","news","Zones à <b>forte liquidation</b> : attention aux <b>traps</b>, suivre le flux, repérer mes zones de S&amp;D. Target : le <b>BOS</b>.");
-    }
+    lotMgmtList(n).forEach(function(r){ L(r[0], r[1], r[2]); });
     h += '</ul></div>';
     panel.innerHTML = h;
   }
@@ -3871,12 +3928,11 @@
   var LOT_OUT = [["","— en cours —"],["tp","TP"],["c11","Clôture 1:1 (TradingView)"],["asian","Clôture Asian (protection)"],["c35","Clôture 35 % du TP"],["be","BE point d'entrée"],["be35","BE 35 %"],["sl","SL"]];
   var LOT_OUT_LABEL = { tp:"TP", c11:"Clôture 1:1 (TradingView)", asian:"Clôture Asian", c35:"Clôture 35 %", be:"BE point d'entrée", be35:"BE 35 %", sl:"SL" };
   var LOT_OUT_PDF = { tp:"TP", c11:"Cloture 1:1 (TradingView)", asian:"Cloture Asian", c35:"Cloture 35 %", be:"BE point d'entree", be35:"BE 35 %", sl:"SL" };
-  var LOT_HINT = {
-    base:"Asian : clôture du gros lot (si son P&L < SL du petit lot, tout fermer) · 35 % du TP : clôture du petit lot.",
-    sousbase:"Asian : clôture du gros lot (si son P&L < SL du petit lot, tout fermer) · 35 % du TP : clôture du petit lot.",
-    retrbase:"Lot 1 : clôture 1:1 (TradingView) · lot 2 : protection Asian · lot 3 : suit le mouvement jusqu'au bout (BE 35 %, SL 35 % à 55 % du TP).",
-    sousretr:"Lot 1 : sortie 1:1 (TradingView) · lots 2 et 3 à BE au point d'entrée · SL à 35 % quand le prix arrive à 55 % du TP · un lot de 20 % sort à la clôture Asian."
-  };
+  function lotHint(k){
+    return lotKindOfKey(k) === "retr"
+      ? "Lot 1 (gros lot) : sortie à 1:1 · lots 2 et 3 : 15 % du TP / BE de 35 % à 55 % du TP selon la gestion 3 lots."
+      : "Gros lot : sortie selon la gestion 2 lots (Asie à 15 % du TP, ou 35 % atteints avant l'Asie) · petit lot : suit, BE à 35 % quand le prix arrive à 55 % du TP.";
+  }
   var pendingLots = null;
   function hasLots(t){ return !!(t && Array.isArray(t.lots) && t.lots.length); }
   function lotsComplete(t){ return hasLots(t) && t.lots.every(function(l){ return !!l.o; }); }
@@ -3962,7 +4018,7 @@
     Array.prototype.forEach.call(box.querySelectorAll(".lot-row"), function(row, i){
       row.querySelector(".lr-t").textContent = "Lot " + (i + 1) + " · " + sh[i] + " % · " + roles[i];
     });
-    $("lotsHint").textContent = LOT_HINT[key] + " Le statut et le win rate sont calculés d'après le P&L total une fois tous les lots clôturés ; une clôture manuelle ou « En cours » se choisit sans renseigner les lots.";
+    $("lotsHint").textContent = lotHint(key) + " Le statut et le win rate sont calculés d'après le P&L total une fois tous les lots clôturés ; une clôture manuelle ou « En cours » se choisit sans renseigner les lots.";
     $("statusFinalHint").textContent = "Gagnant / Perdant : automatiques une fois tous les lots renseignés. Clôture manuelle et En cours : sélectionnables sans préciser l'état des lots.";
     syncLots();
   }
@@ -3986,26 +4042,16 @@
     var show = sdSel() && formType === "trade";
     $("riskBlock").style.display = show ? "" : "none";
     if(!show) return;
-    var retr = sdMode() === "retracement", panel0 = $("riskPanel");
-    $("retrRRWrap").style.display = retr ? "" : "none";
-    var needState = true;
-    $("riskStateWrap").style.display = needState ? "" : "none";
-    if(!needState) return;
-    syncRiskOpts();
-    var sel = $("f_riskState").value, panel = $("riskPanel");
-    var sug = riskSuggestState(), sg = $("riskSuggest");
-    if(sug !== sel){
-      sg.style.display = "";
-      sg.innerHTML = 'Suggestion d\'après ton historique : <b>' + escapeHtml(RISK_STATES[sug].label) + '</b> <button type="button" id="riskSugBtn">Appliquer</button>';
-      $("riskSugBtn").onclick = function(){ $("f_riskState").value = sug; renderRisk(); applyRiskDefault(); };
-    } else { sg.style.display = "none"; sg.innerHTML = ""; }
-    if(!sel || !RISK_STATES[sel]){ panel.innerHTML = '<div class="hint">Clique sur l\'état du compte pour afficher les règles de gestion du risque à respecter.</div>'; return; }
-    var m = RISK_STATES[sel].model, pr = normPair($("f_pairSel").value), gold = pr ? (pr === RISK_GOLD_PAIR) : null;
-    var h = '<div class="risk-card"><div class="risk-head"><span class="risk-badge m' + m + '">' + RISK_MODEL_NAME[m] + '</span><span class="rk-title">' + escapeHtml(RISK_STATES[sel].label) + '</span></div><ul class="risk-list">';
-    riskRules(m, gold, retr, retr && retrType() === "sous").forEach(function(r){
-      h += '<li><span class="rk-tag ' + r.cls + '">' + r.tag + '</span><span>' + r.txt + (r.sub ? '<span class="rk-sub">' + r.sub + '</span>' : '') + '</span></li>';
-    });
+    $("retrRRWrap").style.display = sdMode() === "retracement" ? "" : "none";
+    $("riskStateWrap").style.display = "none";
+    var k = mtKey(), panel = $("riskPanel");
+    if(!k){ panel.innerHTML = '<div class="hint">Choisis le type de mouvement pour afficher la gestion du risque (2 lots ou 3 lots).</div>'; return; }
+    if(k === "reversal" && !revSys()){ panel.innerHTML = '<div class="hint">Choisis le système du reversal pour afficher la gestion du risque (2 lots ou 3 lots).</div>'; return; }
+    var n = lotKindOfKey(k) === "retr" ? 3 : 2;
+    var h = '<div class="risk-card"><div class="risk-head"><span class="risk-badge m' + (n === 3 ? 2 : 1) + '">Gestion ' + n + ' lots</span><span class="rk-title">Modèle unique · peu importe l\'état du compte</span></div><ul class="risk-list">';
+    lotMgmtList(n).forEach(function(r){ h += '<li><span class="rk-tag ' + r[1] + '">' + r[0] + '</span><span>' + r[2] + '</span></li>'; });
     panel.innerHTML = h + '</ul></div>';
+    applyRiskDefault();
   }
   function buildRiskOpts(){
     var box = $("riskOpts"); box.innerHTML = "";
@@ -4025,25 +4071,28 @@
     document.querySelectorAll("#riskOpts button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-rs") === cur); });
   }
   buildRiskOpts();
-  function applyRiskDefault(){ if($("f_riskState").value && fields.risk.value === "") fields.risk.value = String((state && num(state.account.risk) > 0) ? num(state.account.risk) : 1); }
+  function applyRiskDefault(){ if(fields.risk.value === "") fields.risk.value = String((state && num(state.account.risk) > 0) ? num(state.account.risk) : 1); }
   $("f_riskState").addEventListener("change", function(){ renderRisk(); applyRiskDefault(); });
 
   var MT = {
     base:     { label:"Mouvement de base",      sub:"Le vrai mouvement · 2 lots",                    mode:"tendance",    bt:"base" },
     sousbase: { label:"Sous-mouvement de base", sub:"Premium / discount · M5 · 2 lots",              mode:"tendance",    bt:"sous" },
     retrbase: { label:"Retracement de base",    sub:"CHoCHRe · AMD · 3 lots 60/20/20 · target 50 % fibo", mode:"retracement", rt:"base" },
-    sousretr: { label:"Sous-retracement",       sub:"Sans CHoCHRe · 3 lots 60/20/20 · target BOS",   mode:"retracement", rt:"sous" }
+    reversal: { label:"Reversal",            sub:"Retournement · continuation · retracement (liste déroulante)", mode:"reversal" }
   };
+  var MT_LEGACY = { sousretr:{ label:"Sous-retracement (ancien)" } };
   function mtKey(){
     var m = $("f_sdMode").value;
     if(m === "tendance") return $("f_baseType").value === "base" ? "base" : ($("f_baseType").value === "sous" ? "sousbase" : "");
-    if(m === "retracement") return $("f_retrType").value === "base" ? "retrbase" : ($("f_retrType").value === "sous" ? "sousretr" : "");
+    if(m === "retracement") return $("f_retrType").value === "base" ? "retrbase" : "";
+    if(m === "reversal") return "reversal";
     return "";
   }
   function mtKeyOf(t){
     var m = sdModeOf(t);
     if(m === "tendance") return t.baseType === "base" ? "base" : (t.baseType === "sous" ? "sousbase" : "");
     if(m === "retracement") return t.retrType === "base" ? "retrbase" : (t.retrType === "sous" ? "sousretr" : "");
+    if(m === "reversal") return "reversal";
     return "";
   }
   function lotsActive(){ return formType === "trade" && sdSel() && !!mtKey(); }
@@ -4054,6 +4103,7 @@
       b.type = "button"; b.setAttribute("data-sm", k);
       b.innerHTML = escapeHtml(MT[k].label) + "<small>" + escapeHtml(MT[k].sub) + "</small>";
       b.addEventListener("click", function(){
+        $("f_revType").value = "";
         if(mtKey() === k){ $("f_sdMode").value = ""; $("f_baseType").value = ""; $("f_retrType").value = ""; }
         else {
           $("f_sdMode").value = MT[k].mode;
@@ -4071,7 +4121,13 @@
     document.querySelectorAll("#sdModeOpts button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-sm") === cur); });
   }
   buildModeOpts();
-  var RETR_TYPES = { base:"Retracement de base", sous:"Sous-retracement" };
+  function applyRevType(){
+    var sy = revSys();
+    document.querySelectorAll("#setupRev [data-rv]").forEach(function(el){ el.style.display = (sy && el.getAttribute("data-rv") === sy) ? "" : "none"; });
+    var h = $("revHint"); if(h) h.style.display = sy ? "none" : "";
+  }
+  $("f_revType").addEventListener("change", function(){ lotModeView = ""; updateStrategyUI(); });
+  var RETR_TYPES = { base:"Retracement de base" };
   var RETR_TYPE_SUB = { base:"CHoCHRe · AMD · 3 lots 60/20/20 · target 50 % fibo", sous:"Sans CHoCHRe · sous-tendance · 3 lots 60/20/20 · target BOS" };
   function retrType(){ return sdMode() === "retracement" ? $("f_retrType").value : ""; }
   function buildRetrTypeOpts(){
@@ -4167,6 +4223,8 @@
     syncModeOpts();
     $("setupSD").style.display = (isSD && !trapMode && mode === "tendance") ? "" : "none";
     $("setupRetr").style.display = (isSD && !trapMode && mode === "retracement") ? "" : "none";
+    $("setupRev").style.display = (isSD && !trapMode && mode === "reversal") ? "" : "none";
+    applyRevType();
     updateRetrHint();
     $("setupCustom").style.display = (isCustom && !trapMode) ? "" : "none";
     syncPairUI();
@@ -4211,6 +4269,7 @@
     if(rhr){
       rhr.innerHTML = HOURS_TXT[pr] ? HOURS_TXT[pr] + RANGE_RULE_TXT + (EXEC_RANGE[pr] ? "<br>" + EXEC_RANGE[pr] : "") : "";
       rhr.style.display = HOURS_TXT[pr] ? "" : "none";
+      var rv2 = $("revHoursReminder"); if(rv2){ rv2.innerHTML = rhr.innerHTML; rv2.style.display = rhr.style.display; }
     }
     $("rulesNote").textContent = asia
       ? pr + " performe moins en Asie : évite de lier la zone ou sa réintégration à l'Asie, et fais la vérification du CISD."
@@ -4424,6 +4483,8 @@
     $("f_clotureSub").value = "";
     $("f_retrType").value = "";
     $("f_baseType").value = "";
+    $("f_revType").value = "";
+    document.querySelectorAll("#setupRev [data-rvf]").forEach(function(el){ el.value = ""; });
     pendingLots = null; $("lotRows").innerHTML = ""; $("lotRows").removeAttribute("data-n"); $("lotsTotal").textContent = "";
     (function(){ var fo = $("f_finalOutcome"); fo.innerHTML = ""; fo.removeAttribute("data-m"); fo.removeAttribute("data-pending"); $("f_partialAmt").value = ""; $("f_finalAmt").value = ""; $("finalTotal").textContent = ""; })();
     lotModeView = "";
@@ -4460,6 +4521,9 @@
         $("f_clotureSub").value = t.clotureSub || "";
         $("f_retrType").value = t.retrType || "";
         $("f_baseType").value = t.baseType || "";
+        $("f_revType").value = t.revType || "";
+        var rv0 = t.rev || {};
+        document.querySelectorAll("#setupRev [data-rvf]").forEach(function(el){ el.value = rv0[el.getAttribute("data-rvf")] || ""; });
         pendingLots = hasLots(t) ? t.lots : null;
         if(t.finalOutcome) $("f_finalOutcome").setAttribute("data-pending", t.finalOutcome);
         $("f_partialAmt").value = (t.partialAmt !== undefined && t.partialAmt !== null) ? t.partialAmt : "";
@@ -4489,7 +4553,8 @@
 
   $("saveTradeBtn").addEventListener("click", function(){
     if(!getPair()){ (sdSel() ? $("f_pairSel") : fields.pair).focus(); return; }
-    if(sdSel() && formType !== "trap" && !mtKey()){ alert("Choisis le type de mouvement : mouvement de base, sous-mouvement de base, retracement de base ou sous-retracement."); $("sdModeWrap").scrollIntoView({ block:"center" }); return; }
+    if(sdSel() && formType !== "trap" && !mtKey()){ alert("Choisis le type de mouvement : mouvement de base, sous-mouvement de base, retracement de base ou reversal."); $("sdModeWrap").scrollIntoView({ block:"center" }); return; }
+    if(sdSel() && formType !== "trap" && mtKey() === "reversal" && !$("f_revType").value){ alert("Choisis le système du reversal : retournement, continuation ou retracement."); $("f_revType").focus(); return; }
     var isBe35 = formType === "trade" && fields.status.value === "be35";
     var btn = this;
     var dayKey = activeDayKey;
@@ -4507,6 +4572,8 @@
         retrData = {};
         Object.keys(RETR_IDS).forEach(function(k){ retrData[k] = $(RETR_IDS[k]).value.trim(); });
       }
+      var revData = null;
+      if(sdModeVal === "reversal"){ revData = {}; document.querySelectorAll("#setupRev [data-rvf]").forEach(function(el){ revData[el.getAttribute("data-rvf")] = el.value.trim(); }); }
       var rrNum = rrValue();
       var retrBeOnly = false; // retracement : le RR ne compte plus, le modèle dépend de l'état du compte
       if(stratVal === SD_NAME && !trapMode && sdModeVal === "tendance"){
@@ -4529,6 +4596,8 @@
         retr: retrData,
         retrRR: sdModeVal === "retracement" ? $("rt_rr").value : "",
         retrType: sdModeVal === "retracement" ? $("f_retrType").value : "",
+        revType: sdModeVal === "reversal" ? $("f_revType").value : "",
+        rev: revData,
         baseType: sdModeVal === "tendance" ? $("f_baseType").value : "",
         mvtType: (!obsMode && lotsActive()) ? mtKey() : "",
         lots: (!obsMode && lotsActive()) ? (function(){
@@ -7536,9 +7605,10 @@
           }
           if(hasVal(t.risk)) cells.push(["Risque", t.risk + " %"]);
           if(hasVal(t.riskState)) cells.push(["Contexte du risque", RSL[t.riskState] || t.riskState]);
+          if(sdModeOf(t) === "reversal"){ cells.push(["Systeme du reversal", noAcc(REV_LABEL[t.revType] || "")]); cells.push(["Gestion du risque", noAcc(retrMgmtText(t))]); }
           if(sdModeOf(t) === "retracement"){
             if(t.retrType === "sous"){ cells.push(["Type de retracement", "Sous-retracement"]); cells.push(["Gestion du risque", "3 lots 60/20/20 : a 1:1 (TradingView) TP du lot de 60 % et 2 lots de 20 % a BE ; cloture Asian avec un lot de 20 %"]); }
-            else if(t.retrType === "base"){ cells.push(["Type de retracement", "Retracement de base"]); cells.push(["Gestion du risque", "3 lots 60/20/20 : cloture a 1:1 sur TradingView (lot 60 %), protection Asian (lot 20 %), dernier lot suit jusqu'au bout"]); }
+            else if(t.retrType === "base"){ cells.push(["Type de retracement", "Retracement de base"]); cells.push(["Gestion du risque", noAcc(retrMgmtText(t))]); }
             else cells.push(["Gestion du risque", "Lots divises (type de retracement non precise)"]);
           }
           if(hasVal(t.lot)) cells.push(["Lot", t.lot]);
