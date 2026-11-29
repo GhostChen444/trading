@@ -2507,8 +2507,8 @@
   var CLOT_SUB = { asian:"Protection Asian", p35:"35 %" };
   var RETR_TYPE_LABEL = { base:"Retracement de base", sous:"Sous-retracement (ancien)" };
   var REV_LABEL = { retournement:"Retournement · 2 lots", continuation:"Continuation · 2 lots", retracement:"Retracement · 3 lots" };
-  var MGMT2 = "gros lot / petit lot ; approche de l'Asie sans 35 % du TP : clôture du gros lot si 15 % du TP atteints (SL au départ) ; 35 % atteints et BE avant l'Asie : sortie du gros lot ; 55 % du TP : BE à 35 % si pas de nouvelle zone de S&D ; à BE point d'entrée avec les 2 lots en pleine session Londres/US et nouvelle : sortie du gros lot";
-  var MGMT3 = "sortie du gros lot à 1:1 ; proche de l'Asie sans 1:1 ni 35 % : clôture du gros lot si 15 % du TP atteints (SL au départ) ; 55 % du TP : BE de 35 % avec les 2 lots restants (zones de S&D ignorées) ; à BE point d'entrée avec les 3 lots en pleine session Londres/US et nouvelle : sortie du gros lot, puis, si les 2 lots restants sont à BE, sortie avec un seul des deux";
+  var MGMT2 = "gros lot / petit lot ; approche de l'Asie sans 35 % du TP : clôture du gros lot si 15 % du TP atteints (SL au départ) ; 35 % atteints et BE avant l'Asie : sortie du gros lot ; 55 % du TP : BE à 35 % si pas de nouvelle zone de S&D et si mon exécution ne me permet pas de le faire ; à BE point d'entrée avec les 2 lots en pleine session Londres/US : sortie immediate du gros lot si nouvelle a impact non controlable ou 10 min avant une annonce censee arriver";
+  var MGMT3 = "sortie du gros lot à 1:1 ; proche de l'Asie sans 1:1 ni 35 % : clôture du gros lot si 15 % du TP atteints (SL au départ) ; 55 % du TP : BE de 35 % avec les 2 lots restants (zones de S&D ignorées) ; à BE point d'entrée avec les 3 lots en pleine session Londres/US : sortie immediate du gros lot si nouvelle a impact non controlable ou 10 min avant une annonce censee arriver, puis, si les 2 lots restants sont a BE, sortie avec un seul des deux";
   function retrMgmtText(t){
     if(t && t.sdMode === "reversal") return (REV_LABEL[t.revType] || "Reversal") + " : " + (t.revType === "retracement" ? MGMT3 : MGMT2);
     var k = t && t.retrType;
@@ -3880,11 +3880,11 @@
     ] : [
       ["Asian","asie","Trade en cours à l'approche de l'<b>Asie</b> sans avoir atteint les <b>35 % du TP</b> (BE au point d'entrée) : si le prix a atteint <b>15 % du TP</b>, je <b>clôture une partie avec le gros lot</b>, je laisse tourner avec le <b>petit lot</b> et le <b>SL reste au point de départ</b>."],
       ["35 %","be","Le prix a atteint les <b>35 % du TP</b> et je suis à <b>BE (point d'entrée) avant l'Asie</b> : je <b>sors avec le gros lot</b> et je laisse tourner avec le <b>SL au point d'entrée</b>."],
-      ["55 %","be","Le prix arrive à <b>55 % du TP</b> : je me mets à <b>BE à 35 % du TP</b> si le prix <b>ne délivre pas de nouvelle zone de S&amp;D</b> en progressant."]
+      ["55 %","be","Le prix arrive à <b>55 % du TP</b> : je me mets à <b>BE à 35 % du TP</b> si le prix <b>ne délivre pas de nouvelle zone de S&amp;D</b> en progressant <b>et</b> si <b>mon exécution ne me permet pas de le faire</b>."]
     ];
     a.push(n === 3
-      ? ["News","news","À <b>BE au point d'entrée avec les 3 lots</b> en pleine session <b>Londres ou US</b> et qu'une <b>nouvelle survient</b> : je <b>sors avec le gros lot</b>. Si je suis à BE au point d'entrée avec <b>les 2 lots restants</b> : je <b>sors avec un seul des deux lots</b>."]
-      : ["News","news","À <b>BE au point d'entrée avec les 2 lots</b> en pleine session <b>Londres ou US</b> et qu'une <b>nouvelle survient</b> : je <b>sors avec le gros lot</b>."]);
+      ? ["News","news","À <b>BE au point d'entrée avec les 3 lots</b> en pleine session <b>Londres ou US</b> : <b>sortie immédiate avec le gros lot</b> si une <b>nouvelle à impact non contrôlable</b> survient, ou <b>10 min avant une annonce censée arriver</b>. Si je suis à BE au point d'entrée avec <b>les 2 lots restants</b> : même déclencheurs, je <b>sors avec un seul des deux lots</b>."]
+      : ["News","news","À <b>BE au point d'entrée avec les 2 lots</b> en pleine session <b>Londres ou US</b> : <b>sortie immédiate avec le gros lot</b> si une <b>nouvelle à impact non contrôlable</b> survient, ou <b>10 min avant une annonce censée arriver</b>."]);
     a.push(["Règle","news","Si mes conditions ne sont pas remplies : <b>je laisse le prix suivre son cours</b>, <b>peu importe l'état du compte</b>."]);
     return a;
   }
