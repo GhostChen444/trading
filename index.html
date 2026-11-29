@@ -1216,7 +1216,7 @@
           </div>
           <div class="fc-card ret">
             <div class="fc-tag">CHOCH<b style="color:var(--blue)">Re</b><small>retracement</small></div>
-            <p>Changement de caractère de retracement. <b>NB : un CHOCHRe doit toujours être complet.</b></p>
+            <p>Changement de caractère de retracement, <b>uniquement sur un trap</b>, toujours exécuté en OTE. <b>NB : un CHOCHRe doit toujours être complet.</b></p>
           </div>
           <div class="fc-card cont">
             <div class="fc-tag">CHOCH<b style="color:var(--green)">Con</b><small>confirmation</small></div>
@@ -1251,6 +1251,10 @@
         <div class="fc-node"><span>03</span></div>
         <h3>Les mouvements de base</h3>
         <div class="fc-sub">les quatre temps, dans l’ordre</div>
+        <div class="fc-ideal">
+          <div class="fc-ih">définition d’une structure</div>
+          <p>Une structure = <b class="g">un bas (avant le BOS)</b> et <b class="g">un haut (après le BOS)</b>, qui entraînent un <b class="g">BOS</b> ou un <b class="g">CISDRe</b> (inversé en baissier). <b class="g">Tout ce qui se passe entre les deux n’est pas considéré.</b></p>
+        </div>
         <ol class="fc-seq">
           <li><b>Retour en OTE</b></li>
           <li><b>Prise de liquidité</b></li>
@@ -1273,65 +1277,63 @@
           </div>
         </div>
         <div class="fc-bubble warn">Zones annexes : <b>uniquement les structures hors trap</b>. Jamais de trade sur un trap, ni après un CISDCon, ni après un CISDRe.</div>
+
+        <div class="fc-sub" style="margin-top:18px;">la zone annexe est à surveiller · sortie du trap = début possible d’une nouvelle structure</div>
+        <ol class="fc-seq">
+          <li><b>Un CISDCon ou un CISDRe a eu lieu</b> : la zone annexe est à surveiller</li>
+          <li><b>Le prix sort du trap</b> avec un CISDCon (BOS) n+1 : un BOS éligible du dernier BOS avant le trap</li>
+          <li><b>Début potentiel d’une nouvelle structure</b> : je n’attends plus le prix dans la précédente OTE</li>
+          <li><b>Les zones annexes deviennent des zones éligibles</b></li>
+        </ol>
+        <div class="fc-bubble warn">Tant que le prix n’est pas sorti du trap par ce BOS n+1, rien ne change : pas de trade sur le trap, et la structure précédente reste la référence. <b>« Potentiellement » n’est pas « acquis ».</b></div>
       </div>
 
       <!-- 04 IMPULSIONS -->
       <div class="fc-step">
         <div class="fc-node"><span>04</span></div>
         <h3>Sous-tendance 1 · les impulsions</h3>
-        <div class="fc-sub">mouvements de continuation · les règles changent</div>
-        <p>Les impulsions ne suivent pas les mêmes règles que le mouvement de base. Il est <b class="g">très compliqué de rentrer en position après un CISDCon</b> pour aller chercher un nouveau mouvement de tendance : le prix se retourne généralement.</p>
-        <p>Il vaut mieux rentrer sur les impulsions qui se font <b class="g">après la prise d’une zone ratée</b>. Je vérifie que :</p>
-        <ul class="fc-list">
-          <li>le prix <b class="g">était en OTE</b> ;</li>
-          <li>le prix a <b class="g">touché une zone de S&amp;D sans la casser</b>.</li>
-        </ul>
-        <p>Ensuite j’<b class="g">attends de nouvelles zones</b>, puis je rentre : on entre en <b class="g">discount</b> pour aller chercher la <b class="g">premium</b>, mais on <b class="g">target toujours les 50 %</b>, pas plus (avant la zone premium).</p>
-        <p>Attention : ces petits mouvements représentent la <b class="g">liquidité</b>.</p>
+        <div class="fc-sub">sous-mouvements de base · les règles changent</div>
+        <ol class="fc-seq">
+          <li><b>Le prix va dans une zone de S&amp;D sans la liquider</b></li>
+          <li><b>Il délivre de nouvelles zones de S&amp;D</b> (OB et FVG) tout en faisant un nouveau BOS</li>
+          <li><b>J’attends qu’il revienne chercher ces zones</b>, plus bas ou plus haut</li>
+          <li><b>Plus tard, il délivre un OB en killzone</b> : je me place sur l’OB et je vise le BOS</li>
+        </ol>
         <div class="fc-stop"><span class="fc-ico">STOP</span><span><b>Impossible de prendre des impulsions en CISDRe</b>, sauf en <b>OTE sur le mouvement de base</b>.</span></div>
-        <div class="fc-bubble">Sur une impulsion, j’<b>attends que le prix soit en OTE</b> pour <b>repartir avec le prix</b>.</div>
         <div class="fc-bubble warn">Sur les impulsions, <b>éviter de trader les traps d’impulsions</b> : ne pas rentrer à nouveau sur des zones de S&amp;D qui ont été libérées sans tous les bons critères.</div>
         <div class="fc-bubble warn">Un CISDCon confirme la continuation, mais il ne m’autorise pas à entrer partout. Je ne cours pas après une impulsion : j’attends ma zone, ma killzone et mes confirmations d’exécution.</div>
       </div>
 
-      <!-- 04 RETRACEMENTS -->
+      <!-- 05 RETRACEMENTS -->
       <div class="fc-step">
         <div class="fc-node"><span>05</span></div>
         <h3>Sous-tendance 2 · les retracements</h3>
-        <div class="fc-sub">ma seule zone d’intervention : la zone OTE du mouvement de base</div>
-        <p>Faire attention à tout ce qui se passe <b class="g">avant la zone OTE</b> du mouvement de base : c’est notre seule zone d’intervention. Veiller aussi à ce que le prix ait fait un <b class="g">CISDCon ou un CISDRe</b>.</p>
-        <ul class="fc-list">
-          <li>Le <b class="g">CISDCon (BOS)</b> fait partie de nos confirmations, en plus du <b class="g">CHOCHRe</b> (en mouvement de tendance).</li>
-          <li>En <b class="r">CISDRe</b>, la confirmation est le <b class="g">CISDRe</b> et le <b class="g">CHOCHRe sur le trap</b>.</li>
-          <li>En confirmation, on a des <b class="g">CHOCHRe</b> : tous les changements de caractère se faisant <b>en dehors de la zone OTE</b>.</li>
-          <li>Si on a une continuation du retracement et une <b class="g">liquidation en zone OTE</b>, on parle de <b class="g">CHOCHCon</b> : le prix pourrait repartir suivre la tendance de base. Le CHOCHCon n’est <b class="g">effectif qu’après que tous les traps ont été libérés</b>.</li>
-          <li>Côté exécution : <b class="g">suivre celle du retracement</b>.</li>
-        </ul>
-        <div class="fc-stop"><span class="fc-ico">STOP</span><span><b>Sous-retracement interdit</b> si le prix a <b>déjà fait un CHOCHCon</b> : je ne trade pas de sous-retracement dans ce cas.</span></div>
-
-        <div class="fc-sub" style="margin-top:18px;">confirmations du retracement · le trap liquidé puis le CHOCHRe</div>
+        <div class="fc-sub">même config : AMD, zone et 50 % du fibo</div>
+        <p>Pour confirmer, <b class="g">les traps sont considérés comme des structures après leur BOS</b>. Le CHOCHRe se fait donc <b class="g">uniquement sur un trap</b> : c’est lui qui <b class="g">annonce le retracement</b>, et il est <b class="g">toujours exécuté en OTE</b>.</p>
         <div class="fc-grid">
-          <div class="fc-card rev">
-            <div class="fc-tag">CISD<b style="color:var(--red)">Re</b> → trap → CHOCH<b style="color:var(--blue)">Re</b><small>confirmation après un CISDRe</small></div>
-            <p>Après un <b>CISDRe</b>, le <b>trap est liquidé</b> et, <b>juste après</b>, un <b>CHOCHRe</b> se forme : c’est lui qui <b>annonce le retracement</b>.</p>
-            <p>Une fois le CISDRe <b>effectif</b>, le prix <b>change de tendance</b> : <b>toute liquidation de trap par un CHOCHRe</b> est donc une <b>confirmation d’entrée pour un retracement</b>.</p>
-          </div>
           <div class="fc-card cont">
-            <div class="fc-tag">CISD<b style="color:var(--green)">Con</b> → trap → CHOCH<b style="color:var(--blue)">Re</b><small>confirmation après un CISDCon</small></div>
-            <p>Après un <b>CISDCon</b>, le <b>trap est liquidé</b> et, <b>juste après</b>, un <b>CHOCHRe</b> se forme : c’est lui qui <b>annonce le retracement</b>.</p>
+            <div class="fc-tag">Tendance haussière<small>CHOCHRe effectif</small></div>
+            <p>Le prix <b>clôture sous le dernier bas du trap</b>.</p>
+          </div>
+          <div class="fc-card rev">
+            <div class="fc-tag">Tendance baissière<small>CHOCHRe effectif</small></div>
+            <p>Le prix <b>clôture au-dessus du dernier haut du trap</b>.</p>
           </div>
         </div>
-        <div class="fc-bubble warn">Dans les deux cas, c’est le <b>CHOCHRe qui suit la liquidation du trap</b> qui confirme. Un CISD seul, ou un trap liquidé sans CHOCHRe derrière, n’annonce pas encore le retracement. Et le CHOCHRe doit être <b>complet</b>.</div>
-
-
+        <div class="fc-sub" style="margin-top:18px;">la ligne à suivre</div>
+        <ol class="fc-seq">
+          <li><b>Attendre le CISDCon</b></li>
+          <li><b>Repérer le trap</b> et sa structure</li>
+          <li><b>Liquidation du trap</b> (CHOCHRe)</li>
+          <li><b>Zone repérée</b></li>
+          <li><b>AMD effectif</b></li>
+        </ol>
+        <div class="fc-bubble warn">Un trap moins impactant imbriqué est <b>dominé par le plus évident</b> : il recouvre le plus grand nombre de transactions de prix, donc le trap imbriqué fait partie de sa structure.</div>
         <div class="fc-ideal">
           <div class="fc-ih">le setup idéal</div>
-          <p>Un <b class="g">CHOCHRe sur un trap</b>, puis la <b class="g">délivrance de la zone de S&amp;D en killzone, en OTE</b>. Là, j’entre dans mes plages horaires, tout en attendant mes confirmations d’exécution, et je vais chercher les <b class="g">50 % du fibo du mouvement de base</b> (la zone de base).</p>
+          <p>Un <b class="g">CHOCHRe sur un trap</b>, puis la <b class="g">délivrance de la zone de S&amp;D en killzone, en OTE</b>, avec l’<b class="g">AMD effectif</b>. J’attends mes confirmations d’exécution et je vais chercher les <b class="g">50 % du fibo du mouvement de base</b>.</p>
         </div>
-        <div class="fc-bubble">Il est possible de trader les retracements <b>après mon CHOCHRe</b> et <b>mon mouvement de base</b>, après la correction en <b>zone de S&amp;D</b> et en <b>OTE</b>.</div>
-        <div class="fc-bubble">Pour un retracement, les trois ingrédients à réunir : <b>CHOCHRe</b> hors de la zone OTE, <b>zone de S&amp;D délivrée en OTE</b>, <b>killzone</b>. Il en manque un ? Je regarde, je ne tire pas.</div>
-        <div class="fc-bubble warn">Sur un retracement, je risque désormais <b>le même % qu'en tendance</b>, réparti en <b>3 lots</b> (60/20/20 sur un compte à 1 %, 70/15/15 sur un compte à 1,5 %).</div>
-        <div class="fc-bubble warn"><b>Deux types de retracement.</b> Le <b>retracement de base</b> (logique AMD / ICT / SMC, CHoCHRe, 3 lots 60/20/20 sur 1 %) : lot 1 clôturé à 1:1 (TradingView), lot 2 pour la protection Asian, lot 3 suit le mouvement jusqu'au bout, target 50 % du fibo. Si je rate le CHoCHRe, je peux trader des <b>sous-retracements</b> : zones à forte liquidation, donc attention aux traps, je suis le flux, je repère mes zones de S&amp;D, je target le <b>BOS</b> et je suis rigoureux sur le <b>1:1</b> (TradingView) (TP du lot de 60 %, les 2 lots de 20 % à BE).</div>
+        <div class="fc-bubble warn">Gestion sur un retracement : <b>le même % qu’en tendance</b>, réparti en <b>3 lots</b> (60/20/20 sur 1 %, 70/15/15 sur 1,5 %). Lot 1 clôturé à 1:1 (TradingView), lot 2 pour la protection Asian, lot 3 suit le mouvement jusqu’au bout, target 50 % du fibo.</div>
       </div>
 
       <!-- 06 TIMING FONDA -->
@@ -1339,21 +1341,39 @@
         <div class="fc-node"><span>06</span></div>
         <h3>Timing d’exécution · calendrier fonda</h3>
         <div class="fc-sub">la structure me dit où, le calendrier fonda me dit quand</div>
+        <p>Trois critères à lire avant d’exécuter :</p>
+        <ul class="fc-list">
+          <li><b class="g">Impact</b> : peu impactant ou impactant.</li>
+          <li><b class="g">Nature</b> : annonce éco ou nouvelle.</li>
+          <li><b class="g">Moment</b> : pré-open ou pleine session.</li>
+        </ul>
         <div class="fc-grid">
           <div class="fc-card rev">
             <div class="fc-tag">Jours fériés<small>je ne trade pas</small></div>
             <p><b>Aucune exécution</b> les jours fériés : le marché est irrationnel.</p>
           </div>
-          <div class="fc-card ret">
-            <div class="fc-tag">Jours à grandes nouvelles<small>je patiente</small></div>
-            <p>Je <b>patiente la nouvelle</b>. Elle est censée <b>accélérer le setup à sa sortie</b>, et non avant : <b>pas d’exécution avant la sortie</b>.</p>
-          </div>
           <div class="fc-card cont">
-            <div class="fc-tag">Nouvelles semi-impactantes<small>j’exécute en amont</small></div>
-            <p>J’exécute <b>en pleine session</b>, <b>au moins 2 h avant</b> la nouvelle.</p>
+            <div class="fc-tag">Peu impactant<small>règle des 2 h</small></div>
+            <p>Annonce éco ou nouvelle, en pré-open ou en session : je regarde <b>où en est le prix 2 h avant la sortie</b> (détail ci-dessous).</p>
+          </div>
+          <div class="fc-card ret">
+            <div class="fc-tag">Impactant · pleine session<small>j’attends 1 h 30</small></div>
+            <p>Nouvelle ou annonce : j’attends que <b>la volatilité s’estompe, au moins 1 h 30</b>.</p>
+          </div>
+          <div class="fc-card ret">
+            <div class="fc-tag">Impactant · pré-open<small>j’attends 2 h</small></div>
+            <p>Nouvelle ou annonce : j’attends que <b>la volatilité s’estompe, au moins 2 h</b>.</p>
           </div>
         </div>
-        <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié, grande nouvelle ou nouvelle semi-impactante ? Le timing dépend de la réponse.</div>
+
+        <div class="fc-sub" style="margin-top:18px;">peu impactant · que faire selon où en est le prix</div>
+        <ul class="fc-list">
+          <li>Prix dans ma zone <b class="g">2 h ou plus avant la sortie</b> : <b class="g">j’exécute</b>.</li>
+          <li>Prix dans ma zone <b class="g">à moins de 2 h</b> : je <b class="g">patiente jusqu’à la sortie</b>.</li>
+          <li>Le prix m’a <b class="g">déjà donné mes confirmations</b> : j’attends la <b class="g">réintégration</b>, peu importe le chiffre.</li>
+          <li>Rien de tout cela n’a encore eu lieu : je <b class="g">laisse le prix suivre son cours</b> jusqu’à ce qu’il me permette d’exécuter.</li>
+        </ul>
+        <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié, peu impactant, impactant ? Pré-open ou pleine session ? Le timing dépend de la réponse.</div>
       </div>
 
       <!-- 07 RITUEL -->
@@ -1367,7 +1387,7 @@
           <li><i></i><span>Suis-je en <b>impulsion</b> ou en <b>retracement</b> ?</span></li>
           <li><i></i><span>Y a-t-il eu un <b>CISDCon</b> ou un <b>CISDRe</b> ?</span></li>
           <li><i></i><span>Suis-je dans ma <b>killzone</b>, avec mes confirmations d’exécution ?</span></li>
-          <li><i></i><span>Que dit le <b>calendrier fonda</b> du jour : férié, grande nouvelle, nouvelle semi-impactante ?</span></li>
+          <li><i></i><span>Que dit le <b>calendrier fonda</b> du jour : férié, peu impactant (règle des 2 h) ou impactant (1 h 30 en session, 2 h en pré-open) ?</span></li>
         </ul>
         <div class="fc-bubble">Si je ne peux pas répondre à une de ces questions, c’est que je ne suis pas prêt. Dans ce cas, la meilleure position est de ne rien faire.</div>
         <div class="fc-bubble warn"><b>Jamais</b> de trade les <b>jours fériés</b> : le marché est irrationnel. Et <b>jamais d’exécution en Asie sur le gold</b>.</div>
