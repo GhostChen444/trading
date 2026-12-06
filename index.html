@@ -328,6 +328,22 @@
   .btn.danger-outline{border-color:var(--red); color:var(--red);}
   .btn.danger-outline:hover{background:var(--red-soft);}
 
+  .xfer-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+  .xfer-row.full{grid-template-columns:1fr;}
+  .xfer-note{font-size:11.5px; line-height:1.5; color:var(--text-faint); margin:0 0 12px;}
+  .xfer-warn{font-size:12px; line-height:1.5; padding:9px 12px; border-left:3px solid var(--gold, #c9a45c); background:rgba(201,164,92,.08); border-radius:6px; margin:0 0 12px; display:none;}
+  .cf-panel{margin:4px 0 14px; padding:12px 12px 10px; border:1px solid var(--border, rgba(255,255,255,.12)); border-radius:10px; background:rgba(201,164,92,.05);}
+  .cf-panel .cf-title{font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin:0 0 4px;}
+  .cf-panel .cf-sub{font-size:11.5px; color:var(--text-faint); margin:0 0 10px; line-height:1.45;}
+  .cf-item{display:flex; align-items:flex-start; gap:10px; padding:9px 10px; margin:0 0 7px; border-radius:8px; border:1px solid var(--border, rgba(255,255,255,.1)); cursor:pointer; font-size:12.5px; line-height:1.45;}
+  .cf-item input[type=checkbox]{width:auto; margin:3px 0 0; flex:0 0 auto; accent-color:#5BA67C;}
+  .cf-item .cf-txt{flex:1 1 auto;}
+  .cf-item .cf-badge{flex:0 0 auto; font-size:10.5px; font-weight:700; letter-spacing:.03em; padding:2px 8px; border-radius:20px; background:rgba(193,105,92,.15); color:var(--red, #C1695C); white-space:nowrap;}
+  .cf-item.on{border-color:rgba(91,166,124,.55); background:rgba(91,166,124,.08);}
+  .cf-item.on .cf-badge{background:rgba(91,166,124,.18); color:#5BA67C;}
+  .cf-verdict{font-size:12.5px; font-weight:600; line-height:1.5; padding:10px 12px; border-radius:8px; margin-top:4px;}
+  .cf-verdict.ok{background:rgba(91,166,124,.14); color:#5BA67C; border-left:3px solid #5BA67C;}
+  .cf-verdict.ko{background:rgba(193,105,92,.12); color:var(--red, #C1695C); border-left:3px solid var(--red, #C1695C);}
   .reminder{font-size:12px; line-height:1.5; padding:9px 12px; margin:0 0 12px; border-left:3px solid var(--gold, #c9a45c); background:rgba(201,164,92,.08); border-radius:6px;}
   .sous-wrap{margin:0 0 12px;}
   .sous-intro{font-size:12px; line-height:1.5; padding:9px 12px; margin:0 0 10px; border-left:3px solid var(--gold, #c9a45c); background:rgba(201,164,92,.08); border-radius:6px;}
@@ -1314,11 +1330,11 @@
         <div class="fc-grid">
           <div class="fc-card cont">
             <div class="fc-tag">Tendance haussière<small>CHOCHRe effectif</small></div>
-            <p>Le prix <b>clôture sous le dernier bas du trap</b>.</p>
+            <p>Le prix <b>clôture sous le dernier bas de la zone trap qui est totalement liquidée</b>.</p>
           </div>
           <div class="fc-card rev">
             <div class="fc-tag">Tendance baissière<small>CHOCHRe effectif</small></div>
-            <p>Le prix <b>clôture au-dessus du dernier haut du trap</b>.</p>
+            <p>Le prix <b>clôture au-dessus du dernier haut de la zone trap qui est totalement liquidée</b>.</p>
           </div>
         </div>
         <div class="fc-sub" style="margin-top:18px;">la ligne à suivre</div>
@@ -1329,8 +1345,8 @@
           <li><b>Zone repérée</b></li>
           <li><b>AMD effectif</b></li>
         </ol>
-        <div class="fc-bubble"><b>NB :</b> un trap est effectif si le BOS nous montre que <b>le plus bas de la prochaine structure n’a pas été en OTE</b> (le plus haut, en baissier).</div>
-        <div class="fc-bubble warn">Un trap moins impactant imbriqué est <b>dominé par le plus évident</b> : il recouvre le plus grand nombre de transactions de prix, donc le trap imbriqué fait partie de sa structure.</div>
+        <div class="fc-bubble warn">Quand le prix délivre une <b>zone trap</b> en faisant un <b>BOS trap</b>, la <b>zone trap doit être totalement liquidée</b>. J’attends ensuite les <b>zones d’exécution</b> : <b>de base</b>, en <b>reversal de retracement</b> ou celle de la <b>continuation de tendance</b>.</div>
+        <div class="fc-bubble"><b>NB :</b> un trap est effectif si le BOS nous montre que <b>le plus bas de la prochaine structure n’a pas été en OTE</b> (le plus haut, en baissier). En gros, <b>le BOS trap nous dit où est la zone trap</b>.</div>
         <div class="fc-ideal">
           <div class="fc-ih">le setup idéal</div>
           <p>Un <b class="g">CHOCHRe sur un trap</b>, puis la <b class="g">délivrance de la zone de S&amp;D en killzone, en OTE</b>, avec l’<b class="g">AMD effectif</b>. J’attends mes confirmations d’exécution et je vais chercher les <b class="g">50 % du fibo du mouvement de base</b>.</p>
@@ -1675,6 +1691,7 @@
       <button class="btn" type="button" onclick="backToDayModal()">Retour</button>
       <div style="flex:1;"></div>
       <button class="btn" type="button" id="viewShotsBtn" style="display:none;">Captures</button>
+      <button class="btn" type="button" id="viewXferBtn" style="display:none;">Transférer vers un autre compte</button>
       <button class="btn primary" type="button" id="viewEditBtn">Modifier</button>
     </div>
   </div>
@@ -2015,8 +2032,9 @@
             Aller chercher de <b>petits RR</b> en appliquant les mécanismes SMC / ICT imbriqués avec le schéma <b>AMD</b>.<br>
             1. Sur l'éventuel mouvement de base, repérer les <b>traps</b> formés par le prix : ils seront liquidés.<br>
             2. Attendre un <b>CHoCH</b> du prix sur l'un des traps (cassure avec corps).<br>
-            3. Attendre que le prix libère un <b>FVG ou un OB</b>, dans mes killzones, avec une structure AMD repérée.<br>
-            4. Aller chercher le <b>50 % du fibo du mouvement de tendance de base</b>.
+            3. Confirmer : attendre le <b>BOS du trap</b>, puis que le prix <b>liquide totalement la zone trap</b> (voir « système de confirmation »).<br>
+            4. Attendre que le prix libère un <b>FVG ou un OB</b>, dans mes killzones, avec une structure AMD repérée : j'exécute sur les <b>zones de base</b> ou en <b>reversal</b>.<br>
+            5. Aller chercher le <b>50 % du fibo du mouvement de tendance de base</b>.
           </div>
             </div>
           </details>
@@ -2056,6 +2074,16 @@
             <div class="field"><label for="rt_react">8. Le prix a bien réagi sur la zone ?</label><select id="rt_react"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
             <div class="field"><label for="rt_fibo">9. Objectif : 50 % du fibo du mouvement de tendance de base ?</label><select id="rt_fibo"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
           </div>
+          <div class="section-label">système de confirmation</div>
+          <div class="cf-panel" id="cfRetr">
+            <div class="cf-title">Confirmations · retracement</div>
+            <div class="cf-sub">Coche chaque confirmation une fois qu'elle est bien là. Case cochée = <b>oui</b>, case vide = <b>non</b>.</div>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="#rt_cf_bos"><span class="cf-txt"><b>BOS du trap</b> : le prix a fait le BOS qui délivre la zone trap (j'attends qu'il soit effectif).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="#rt_cf_liq"><span class="cf-txt">La <b>zone trap est totalement liquidée</b> par le prix (pas à moitié : totalement).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="#rt_cf_zones"><span class="cf-txt"><b>Zones d'exécution attendues</b> : zone de base ou reversal (de retracement / de continuation de tendance), avant toute exécution.</span><span class="cf-badge"></span></label>
+            <input type="hidden" id="rt_cf_bos"><input type="hidden" id="rt_cf_liq"><input type="hidden" id="rt_cf_zones">
+            <div class="cf-verdict ko"></div>
+          </div>
           <div class="section-label">zone &amp; killzone</div>
           <div class="form-grid">
             <div class="field"><label for="rt_dir">Zone repérée</label><select id="rt_dir"><option value="">— choisir —</option><option value="demand">Demand</option><option value="supply">Supply</option></select></div>
@@ -2084,15 +2112,18 @@
             4. Aller chercher le <b>dernier sommet</b> ou le <b>dernier creux</b>, selon la tendance.<br>
             5. Exécution dans un <b>bon timing</b>.</div>
           <div class="reminder" data-rv="continuation"><b>Reversal · continuation (2 lots)</b><br>
-            1. <b>Breaker block</b> d'un <b>OB 5 étoiles</b> ayant <b>liquidé un trap</b>.<br>
-            2. <b>Réintégration</b>.<br>
-            3. Aller chercher le <b>dernier plus haut</b> ou le <b>dernier plus bas</b>, selon la tendance.</div>
+            1. <b>Breaker block</b> d'un <b>OB 5 étoiles</b> ayant <b>liquidé un trap</b> : j'<b>attends le BB</b>.<br>
+            2. Vérifier que le prix <b>n'a pas liquidé la zone trap</b>.<br>
+            3. <b>Réintégration</b>.<br>
+            4. Confirmations : <b>BOS du trap</b>, <b>zone trap totalement liquidée</b>, puis les <b>zones d'exécution</b> (voir « système de confirmation »).<br>
+            5. Aller chercher le <b>dernier plus haut</b> ou le <b>dernier plus bas</b>, selon la tendance.</div>
           <div class="reminder" data-rv="retracement"><b>Reversal · retracement (3 lots)</b><br>
             1. <b>Breaker block</b> d'un <b>OB 5 étoiles</b> ayant <b>formé un trap</b>.<br>
             2. <b>Réintégration</b>.<br>
             3. Le prix <b>ne forme pas de zone de S&amp;D en OTE</b>.<br>
             4. Être <b>en OTE global</b>.<br>
-            5. Aller chercher les <b>50 % du fibo</b>.</div>
+            5. Confirmations : <b>BOS du trap</b>, <b>zone trap totalement liquidée</b>, puis les <b>zones d'exécution</b> (voir « système de confirmation »).<br>
+            6. Aller chercher les <b>50 % du fibo</b>.</div>
           <div class="reminder-red"><b>Rappel · tous actifs :</b> <b>ne jamais trader les jours fériés</b> : le marché est irrationnel et <b>les zones sont fragiles</b>.</div>
           <div class="reminder-red"><b>Rappel or (XAUUSD) :</b> <b>ne jamais exécuter en Asie</b> sur le gold.</div>
           <div class="reminder-red" id="revHoursReminder" style="display:none;"></div>
@@ -2119,6 +2150,28 @@
             <div class="field" data-rv="retracement"><label>Être en OTE global ?</label><select data-rvf="rtr_ote"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
             <div class="field" data-rv="retracement"><label>Cible : 50 % du fibo ?</label><select data-rvf="rtr_target"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
             <div class="field" data-rv="retracement"><label>Exécution dans un bon timing (calendrier fonda) ?</label><select data-rvf="rtr_timing"><option value="">— choisir —</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+          </div>
+          <div class="section-label" data-rv="continuation">système de confirmation</div>
+          <div class="cf-panel" data-rv="continuation">
+            <div class="cf-title">Confirmations · reversal continuation</div>
+            <div class="cf-sub">Case cochée = <b>oui</b>, case vide = <b>non</b>. Le BB et la vérification de la zone trap se font avant les confirmations de BOS et de liquidation.</div>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='con_cf_bb']"><span class="cf-txt"><b>BB attendu</b> : le breaker block est bien formé (OB 5 étoiles ayant liquidé un trap).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='con_cf_notliq']"><span class="cf-txt">Le prix <b>n'a pas liquidé la zone trap</b> au moment du BB (zone trap encore intacte).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='con_cf_bos']"><span class="cf-txt"><b>BOS du trap</b> : le prix a fait le BOS qui délivre la zone trap (j'attends qu'il soit effectif).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='con_cf_liq']"><span class="cf-txt">La <b>zone trap est totalement liquidée</b> par le prix (pas à moitié : totalement).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='con_cf_zones']"><span class="cf-txt"><b>Zones d'exécution attendues</b> : zone de base ou reversal (de retracement / de continuation de tendance), avant toute exécution.</span><span class="cf-badge"></span></label>
+            <input type="hidden" data-rvf="con_cf_bb"><input type="hidden" data-rvf="con_cf_notliq"><input type="hidden" data-rvf="con_cf_bos"><input type="hidden" data-rvf="con_cf_liq"><input type="hidden" data-rvf="con_cf_zones">
+            <div class="cf-verdict ko"></div>
+          </div>
+          <div class="section-label" data-rv="retracement">système de confirmation</div>
+          <div class="cf-panel" data-rv="retracement">
+            <div class="cf-title">Confirmations · reversal retracement</div>
+            <div class="cf-sub">Case cochée = <b>oui</b>, case vide = <b>non</b>.</div>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='rtr_cf_bos']"><span class="cf-txt"><b>BOS du trap</b> : le prix a fait le BOS qui délivre la zone trap (j'attends qu'il soit effectif).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='rtr_cf_liq']"><span class="cf-txt">La <b>zone trap est totalement liquidée</b> par le prix (pas à moitié : totalement).</span><span class="cf-badge"></span></label>
+<label class="cf-item"><input type="checkbox" class="cf-chk" data-cf="[data-rvf='rtr_cf_zones']"><span class="cf-txt"><b>Zones d'exécution attendues</b> : zone de base ou reversal (de retracement / de continuation de tendance), avant toute exécution.</span><span class="cf-badge"></span></label>
+            <input type="hidden" data-rvf="rtr_cf_bos"><input type="hidden" data-rvf="rtr_cf_liq"><input type="hidden" data-rvf="rtr_cf_zones">
+            <div class="cf-verdict ko"></div>
           </div>
           <div class="section-label">zone &amp; killzone</div>
           <div class="form-grid">
@@ -2230,6 +2283,12 @@
           </div>
         </div>
 
+        <div id="xferFormBox" style="display:none;">
+          <div class="section-label">transférer sur un autre compte</div>
+          <label class="chk-row"><input type="checkbox" id="f_xferOn"> Transférer ce trade vers un autre compte après l'enregistrement</label>
+          <div class="hint">Le trade est enregistré ici, puis tu choisis le compte et tu ajustes juste les montants et les lots.</div>
+        </div>
+
         <div class="section-label">captures (facultatif)</div>
         <div id="shotList"></div>
         <button type="button" class="addbtn" id="addShotBtn">+ Ajouter une capture</button>
@@ -2242,6 +2301,33 @@
       <div style="flex:1;"></div>
       <button class="btn" type="button" onclick="backToDayModal()">Annuler</button>
       <button class="btn primary" type="button" id="saveTradeBtn">Enregistrer</button>
+    </div>
+  </div>
+
+  <!-- Transfer modal -->
+  <div class="modal" id="modalTransfer" style="display:none;">
+    <div class="modal-header">
+      <div>
+        <h3>Transférer le trade vers un autre compte</h3>
+        <div class="sub" id="xferSub"></div>
+      </div>
+      <button class="closebtn" type="button" id="xferClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-label">compte de destination</div>
+      <div class="form-grid full"><div class="field"><select id="xferAcc"></select></div></div>
+      <div class="xfer-warn" id="xferCurWarn"></div>
+      <div class="xfer-note">Tous les éléments du trade sont copiés tels quels (setup, checklists, confirmations, contexte, statut, prix d'entrée, SL et TP). Ajuste seulement les montants et les lots pour ce compte.</div>
+      <div class="section-label">montants &amp; lots</div>
+      <div id="xferFields"></div>
+      <div class="section-label">options</div>
+      <label class="chk-row" id="xferShotsRow"><input type="checkbox" id="xferShots" checked> Copier aussi les captures</label>
+      <label class="chk-row" style="margin-top:8px;"><input type="checkbox" id="xferMove"> Déplacer : supprimer le trade du compte actuel après la copie</label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" type="button" id="xferCancel">Annuler</button>
+      <div style="flex:1;"></div>
+      <button class="btn primary" type="button" id="xferGo">Transférer</button>
     </div>
   </div>
 
@@ -3492,10 +3578,11 @@
   var modalAgenda = $("modalAgenda");
   var modalAggr = $("modalAggr");
   var modalMissed = $("modalMissed");
+  var modalTransfer = $("modalTransfer");
   
 
   function showOnly(modalEl){
-    [modalDay, modalForm, modalAccount, modalNotif, modalView, modalAgenda, modalAggr, modalMissed].forEach(function(m){ m.style.display = (m===modalEl)?"block":"none"; });
+    [modalDay, modalForm, modalAccount, modalNotif, modalView, modalAgenda, modalAggr, modalMissed, modalTransfer].forEach(function(m){ m.style.display = (m===modalEl)?"block":"none"; });
     overlay.classList.add("show");
   }
   function closeOverlay(){
@@ -3611,10 +3698,25 @@
         item("7. Zone repérée en M5", YNV[rv.m5]), item("8. Réaction sur la zone", YNV[rv.react]), item("9. Objectif 50 % du fibo (mouvement de tendance de base)", YNV[rv.fibo])
       ]);
       h += grid([
+        item("Confirmation · BOS du trap", YNV[rv.cf_bos]), item("Confirmation · zone trap totalement liquidée", YNV[rv.cf_liq]),
+        item("Confirmation · zones d'exécution attendues (base ou reversal)", YNV[rv.cf_zones])
+      ]);
+      h += grid([
         item("Zone repérée", rv.dir === "demand" ? "Demand" : (rv.dir === "supply" ? "Supply" : "")),
         item("Killzone d'entrée", KZV[rv.kz]), item("Heure d'entrée", rv.time)
       ]);
       h += text("Autres détails setup", rv.other);
+    }
+    if(t.rev && sdModeOf(t) === "reversal"){
+      var rr0 = t.rev, cfp = t.revType === "continuation" ? "con" : (t.revType === "retracement" ? "rtr" : "");
+      var cfi = cfp ? [
+        cfp === "con" ? item("Confirmation · BB attendu", YNV[rr0.con_cf_bb]) : "",
+        cfp === "con" ? item("Confirmation · zone trap non liquidée avant le BB", YNV[rr0.con_cf_notliq]) : "",
+        item("Confirmation · BOS du trap", YNV[rr0[cfp + "_cf_bos"]]), item("Confirmation · zone trap totalement liquidée", YNV[rr0[cfp + "_cf_liq"]]),
+        item("Confirmation · zones d'exécution attendues (base ou reversal)", YNV[rr0[cfp + "_cf_zones"]])
+      ] : [];
+      var cfg = grid(cfi);
+      if(cfg) h += sect("setup — reversal · confirmations") + cfg;
     }
     if(isTrap(t) && t.trapNotes && t.trapNotes.trim()){ h += sect("notes importantes") + text("", t.trapNotes); }
     if(t.stratDetails && t.stratDetails.trim()){ h += sect("détails de la stratégie") + text("", t.stratDetails); }
@@ -3630,6 +3732,9 @@
     sb.textContent = "Captures (" + nShots + ")";
     sb.onclick = function(){ if(nShots) openLightbox(t.shots, 0); };
     $("viewEditBtn").onclick = function(){ openTradeForm(t.date, t.id); };
+    var xb = $("viewXferBtn");
+    xb.style.display = (root && root.accounts.length > 1) ? "" : "none";
+    xb.onclick = function(){ openTransfer(t, function(){ if(fromTraps) closeOverlay(); else openDayModal(activeDayKey); }); };
     showOnly(modalView);
   }
 
@@ -3668,6 +3773,7 @@
         '<div class="trade-actions">' +
           '<button class="iconbtn" data-view="' + escapeHtml(t.id) + '">Voir</button>' +
           (t.shots && t.shots.length ? '<button class="iconbtn" data-shots="' + escapeHtml(t.id) + '">Captures</button>' : '') +
+          (root.accounts.length > 1 ? '<button class="iconbtn" data-xfer="' + escapeHtml(t.id) + '">Copier vers…</button>' : '') +
           '<button class="iconbtn" data-edit="' + escapeHtml(t.id) + '">Modifier</button>' +
           '<button class="iconbtn danger" data-del="' + escapeHtml(t.id) + '">Suppr.</button>' +
         '</div>';
@@ -3682,6 +3788,13 @@
         var id = this.getAttribute("data-shots");
         var t = state.trades.find(function(x){ return x.id === id; });
         if(t && t.shots && t.shots.length) openLightbox(t.shots, 0);
+      });
+    });
+    listEl.querySelectorAll("[data-xfer]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = this.getAttribute("data-xfer");
+        var t = state.trades.find(function(x){ return x.id === id; });
+        if(t) openTransfer(t, function(){ openDayModal(activeDayKey); });
       });
     });
     listEl.querySelectorAll("[data-edit]").forEach(function(btn){
@@ -3724,7 +3837,7 @@
   var SD_MODES = { tendance:"Mouvement de tendance", retracement:"Retracement", reversal:"Reversal" };
   var SD_MODE_SUB = { tendance:"Mouvements de base", retracement:"Petits RR · SMC / ICT · AMD" };
   var RR_MIN = 1.5;
-  var RETR_IDS = { trap:"rt_trap", choch:"rt_choch", amd:"rt_amd", zone:"rt_zone", ote:"rt_ote", elem:"rt_elem", m5:"rt_m5", react:"rt_react", fibo:"rt_fibo", dir:"rt_dir", kz:"rt_kz", time:"rt_time", other:"rt_other" };
+  var RETR_IDS = { cf_bos:"rt_cf_bos", cf_liq:"rt_cf_liq", cf_zones:"rt_cf_zones", trap:"rt_trap", choch:"rt_choch", amd:"rt_amd", zone:"rt_zone", ote:"rt_ote", elem:"rt_elem", m5:"rt_m5", react:"rt_react", fibo:"rt_fibo", dir:"rt_dir", kz:"rt_kz", time:"rt_time", other:"rt_other" };
   var RETR_YN = ["trap","choch","amd","zone","ote","m5","react","fibo"];
   // les anciens trades S&D (sans sous-stratégie) sont des trades de tendance
   function sdModeOf(t){
@@ -4121,10 +4234,32 @@
     document.querySelectorAll("#sdModeOpts button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-sm") === cur); });
   }
   buildModeOpts();
+  // ---- système de confirmation (cases à cocher : cochée = oui, vide = non) ----
+  function cfTarget(c){ return document.querySelector(c.getAttribute("data-cf")); }
+  function syncConfirms(){
+    document.querySelectorAll(".cf-panel").forEach(function(p){
+      var chks = p.querySelectorAll(".cf-chk"), ok = 0, n = chks.length;
+      chks.forEach(function(c){
+        var t = cfTarget(c), on = !!(t && t.value === "oui");
+        c.checked = on; if(on) ok++;
+        var li = c.closest(".cf-item"); li.classList.toggle("on", on);
+        li.querySelector(".cf-badge").textContent = on ? "OUI · confirmé" : "NON · absent";
+      });
+      var v = p.querySelector(".cf-verdict"); if(!v) return;
+      if(ok === n){ v.className = "cf-verdict ok"; v.textContent = "✅ Oui : toutes les confirmations sont là (" + ok + "/" + n + "). Je peux exécuter sur la zone de base ou en reversal, selon la zone délivrée."; }
+      else { v.className = "cf-verdict ko"; v.textContent = "⛔ Non : il manque " + (n - ok) + " confirmation(s) (" + ok + "/" + n + "). Pas d'exécution, j'attends mes confirmations. Pas de FOMO."; }
+    });
+  }
+  document.addEventListener("change", function(e){
+    var c = e.target; if(!c || !c.classList || !c.classList.contains("cf-chk")) return;
+    var t = cfTarget(c); if(t) t.value = c.checked ? "oui" : "non";
+    syncConfirms();
+  });
   function applyRevType(){
     var sy = revSys();
     document.querySelectorAll("#setupRev [data-rv]").forEach(function(el){ el.style.display = (sy && el.getAttribute("data-rv") === sy) ? "" : "none"; });
     var h = $("revHint"); if(h) h.style.display = sy ? "none" : "";
+    syncConfirms();
   }
   $("f_revType").addEventListener("change", function(){ lotModeView = ""; updateStrategyUI(); });
   var RETR_TYPES = { base:"Retracement de base" };
@@ -4225,6 +4360,7 @@
     $("setupRetr").style.display = (isSD && !trapMode && mode === "retracement") ? "" : "none";
     $("setupRev").style.display = (isSD && !trapMode && mode === "reversal") ? "" : "none";
     applyRevType();
+    syncConfirms();
     updateRetrHint();
     $("setupCustom").style.display = (isCustom && !trapMode) ? "" : "none";
     syncPairUI();
@@ -4547,6 +4683,7 @@
     setFormType(!tradeId ? "trade" : state.trades.some(function(x){ return x.id === tradeId && isTrap(x); }) ? "trap" : state.trades.some(function(x){ return x.id === tradeId && isObs(x); }) ? "observation" : "trade");
     $("formModalSub").textContent = dayKey;
     renderShotList();
+    (function(){ var bx = $("xferFormBox"); if(bx) bx.style.display = (root && root.accounts.length > 1) ? "" : "none"; $("f_xferOn").checked = false; })();
     showOnly(modalForm);
   }
   window.openTradeForm = openTradeForm;
@@ -4629,9 +4766,12 @@
       }
       deleteShots(formRemoved);
       formRemoved = [];
+      var savedT = editingTradeId ? state.trades.find(function(x){ return x.id === editingTradeId; }) : payload;
+      var wantXfer = !!$("f_xferOn").checked && root.accounts.length > 1 && savedT;
       save();
       renderCalendar();
-      if(fromTraps){ closeOverlay(); } else { openDayModal(dayKey); }
+      var backAfter = function(){ if(fromTraps){ closeOverlay(); } else { openDayModal(dayKey); } };
+      if(wantXfer){ openTransfer(savedT, backAfter); } else { backAfter(); }
     }).catch(function(e){
       console.error("Envoi des captures échoué :", e);
       deleteShots(newOnes.map(function(sh){ return sh.id; })); // nettoie d'éventuels envois partiels
@@ -4639,6 +4779,115 @@
     }).then(function(){
       btn.disabled = false;
       btn.textContent = "Enregistrer";
+    });
+  });
+
+  // =====================================================================
+  // Transfert d'un trade vers un autre compte (copie complète, montants et lots ajustables)
+  // =====================================================================
+  var xferSrc = null, xferBack = null;
+  function xferDone(){ var b = xferBack; xferSrc = null; xferBack = null; if(b) b(); else closeOverlay(); }
+  function xferAbs(o, a){ var v = parseFloat(a); if(isNaN(v)) return ""; return o === "sl" ? String(Math.abs(v)) : String(v); }
+  function xferField(id, label, val, step){
+    return '<div class="field num"><label for="' + id + '">' + label + '</label><input type="number" step="' + (step || "any") + '" id="' + id + '" value="' + escapeHtml(val === undefined || val === null ? "" : String(val)) + '"></div>';
+  }
+  function buildXferFields(){
+    var t = xferSrc, h = "";
+    if(isObs(t)){
+      h = '<div class="xfer-note">Aucun montant ni lot à ajuster : tous les éléments de cette entrée sont copiés.</div>';
+    } else {
+      h += '<div class="xfer-row">' + xferField("x_lot", "Lot", t.lot, "0.01") + xferField("x_risk", "Risque (% du compte)", t.risk) + '</div>';
+      if(hasLots(t)){
+        h += '<div class="xfer-note">Montants par lot (en devise du compte de destination) : le résultat total est recalculé.</div><div class="xfer-row">';
+        t.lots.forEach(function(l, i){
+          h += xferField("x_la_" + i, "Lot " + (i + 1) + (l.o ? " · " + String(l.o).toUpperCase() : ""), xferAbs(l.o, l.a));
+        });
+        h += '</div>';
+      } else if(t.finalOutcome){
+        h += '<div class="xfer-row">' + xferField("x_partial", "Gain de la clôture partielle", t.partialAmt) +
+             xferField("x_final", "Montant final" + (t.finalOutcome ? " · " + String(t.finalOutcome).toUpperCase() : ""), xferAbs(t.finalOutcome, t.finalAmt)) + '</div>';
+      } else {
+        h += '<div class="xfer-row">' + xferField("x_pnl", "Résultat (P&L)", t.pnl) + '</div>';
+      }
+    }
+    $("xferFields").innerHTML = h;
+    $("xferShotsRow").style.display = (t.shots && t.shots.length) ? "" : "none";
+  }
+  function xferCurCheck(){
+    var dest = findAcc($("xferAcc").value), w = $("xferCurWarn");
+    var c1 = (state.account.currency || ""), c2 = dest ? (dest.account.currency || "") : "";
+    if(dest && c1 !== c2){ w.style.display = "block"; w.textContent = "Attention : ce compte est en " + c2 + " (le compte actuel est en " + c1 + "). Convertis les montants avant de transférer."; }
+    else w.style.display = "none";
+  }
+  function openTransfer(t, back){
+    var others = root.accounts.filter(function(a){ return a !== state; });
+    if(!others.length){ alert("Crée d'abord un autre compte pour pouvoir y transférer un trade."); if(back) back(); return; }
+    xferSrc = t; xferBack = back || null;
+    $("xferSub").textContent = (t.pair || "—") + " · " + (t.date || "") + " · depuis « " + state.name + " »";
+    $("xferAcc").innerHTML = others.map(function(a){ return '<option value="' + escapeHtml(a.id) + '">' + escapeHtml(a.name) + ' (' + escapeHtml(a.account.currency || "") + ')</option>'; }).join("");
+    $("xferShots").checked = true; $("xferMove").checked = false;
+    buildXferFields(); xferCurCheck();
+    showOnly(modalTransfer);
+  }
+  $("xferAcc").addEventListener("change", xferCurCheck);
+  $("xferCancel").addEventListener("click", xferDone);
+  $("xferClose").addEventListener("click", xferDone);
+  $("xferGo").addEventListener("click", function(){
+    var t = xferSrc; if(!t) return;
+    var dest = findAcc($("xferAcc").value); if(!dest){ alert("Choisis le compte de destination."); return; }
+    var btn = $("xferGo"); btn.disabled = true; btn.textContent = "Transfert…";
+    var c = JSON.parse(JSON.stringify(t));
+    c.id = "t_" + Date.now() + "_" + Math.random().toString(36).slice(2,8);
+    c.createdAt = new Date().toISOString();
+    if(!isObs(t)){
+      c.lot = $("x_lot").value; c.risk = $("x_risk").value;
+      if(hasLots(t)){
+        var tot = 0, any = false;
+        c.lots = t.lots.map(function(l, i){
+          var v = l.o ? lotAmt(l.o, $("x_la_" + i).value) : null;
+          if(v !== null){ tot += v; any = true; }
+          return { o: l.o, a: v === null ? "" : String(v), p: l.p };
+        });
+        c.pnl = any ? String(Math.round(tot * 100) / 100) : "";
+      } else if(t.finalOutcome){
+        var pa = parseFloat($("x_partial").value), fa = parseFloat($("x_final").value);
+        if(t.finalOutcome === "be" && isNaN(fa)) fa = 0;
+        if(t.finalOutcome === "sl" && !isNaN(fa)) fa = -Math.abs(fa);
+        c.partialAmt = $("x_partial").value;
+        c.finalAmt = isNaN(fa) ? "" : String(fa);
+        c.pnl = (isNaN(pa) && isNaN(fa)) ? "" : String(Math.round(((isNaN(pa) ? 0 : pa) + (isNaN(fa) ? 0 : fa)) * 100) / 100);
+      } else {
+        c.pnl = $("x_pnl").value;
+      }
+    }
+    var oldShots = (t.shots || []).slice();
+    var withShots = $("xferShots").checked && oldShots.length;
+    var move = $("xferMove").checked;
+    c.shots = [];
+    var job = Promise.resolve(true);
+    if(withShots){
+      var pairs = oldShots.map(function(sh){ return { oldSh: sh, nu: { id: newId("s_"), desc: sh.desc || "" } }; });
+      job = Promise.all(pairs.map(function(p){
+        return loadShotUrl(p.oldSh).then(function(url){ return uploadShot({ id: p.nu.id, dataUrl: url }); }).then(function(){ return p.nu; });
+      })).then(function(list){ c.shots = list; return true; }).catch(function(e){
+        console.error("Copie des captures échouée :", e);
+        alert("Les captures n'ont pas pu être copiées : le trade est transféré sans elles.");
+        return false;
+      });
+    }
+    job.then(function(){
+      dest.trades.push(c);
+      var name = dest.name;
+      if(move){ removeTrade(t.id); }
+      save();
+      renderCalendar();
+      alert("Trade " + (move ? "déplacé" : "copié") + " vers « " + name + " ».");
+    }).catch(function(e){
+      console.error("Transfert échoué :", e);
+      alert("Le transfert a échoué.");
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "Transférer";
+      xferDone();
     });
   });
 
@@ -7688,10 +7937,23 @@
             if(rt.m5) rq.push("Zone M5 : " + YNL[rt.m5]);
             if(rt.react) rq.push("Reaction sur la zone : " + YNL[rt.react]);
             if(rt.fibo) rq.push("Objectif 50 % fibo (tendance de base) : " + YNL[rt.fibo]);
+            var rcf = [];
+            if(rt.cf_bos) rcf.push("Confirmation BOS du trap : " + YNL[rt.cf_bos]);
+            if(rt.cf_liq) rcf.push("Zone trap totalement liquidee : " + YNL[rt.cf_liq]);
+            if(rt.cf_zones) rcf.push("Zones d'execution attendues : " + YNL[rt.cf_zones]);
+            if(rcf.length) rzl.push(rcf.join("  ·  "));
             if(rq.length) rzl.push(rq.join("  ·  "));
             if(hasVal(rt.other)) rzl.push("Autres details : " + rt.other);
             var rzlines = []; rzl.forEach(function(x){ rzlines = rzlines.concat(wrap(x, iW, 9)); });
             if(rzlines.length) blocks.push({ label:"Setup - Retracement", lines: rzlines });
+          }
+          if(t.rev && t.sdMode === "reversal" && (t.revType === "continuation" || t.revType === "retracement")){
+            var rv2 = t.rev, p2 = t.revType === "continuation" ? "con" : "rtr", cl = [];
+            if(p2 === "con"){ if(rv2.con_cf_bb) cl.push("BB attendu : " + YNL[rv2.con_cf_bb]); if(rv2.con_cf_notliq) cl.push("Zone trap non liquidee avant le BB : " + YNL[rv2.con_cf_notliq]); }
+            if(rv2[p2 + "_cf_bos"]) cl.push("BOS du trap : " + YNL[rv2[p2 + "_cf_bos"]]);
+            if(rv2[p2 + "_cf_liq"]) cl.push("Zone trap totalement liquidee : " + YNL[rv2[p2 + "_cf_liq"]]);
+            if(rv2[p2 + "_cf_zones"]) cl.push("Zones d'execution attendues : " + YNL[rv2[p2 + "_cf_zones"]]);
+            if(cl.length) blocks.push({ label:"Reversal - Confirmations", lines: wrap(cl.join("  ·  "), iW, 9) });
           }
           if(hasVal(t.trapNotes)) blocks.push({ label:"Notes importantes (setup trap)", lines: wrap(t.trapNotes, iW, 9) });
           if(hasVal(t.stratDetails)) blocks.push({ label:"Détails de la stratégie", lines: wrap(t.stratDetails, iW, 9) });
