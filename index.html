@@ -1438,37 +1438,45 @@
         <div class="fc-sub">la structure me dit où, le calendrier fonda me dit quand</div>
         <p>Trois critères à lire avant d’exécuter :</p>
         <ul class="fc-list">
-          <li><b class="g">Impact</b> : peu impactant ou impactant.</li>
+          <li><b class="g">Impact</b> : très impactante (à ne pas trader) ou non.</li>
           <li><b class="g">Nature</b> : annonce éco ou nouvelle.</li>
-          <li><b class="g">Moment</b> : pré-open ou pleine session.</li>
+          <li><b class="g">Moment</b> : pré-open Londres, session, ou pré-open US.</li>
         </ul>
         <div class="fc-grid">
           <div class="fc-card rev">
             <div class="fc-tag">Jours fériés<small>je ne trade pas</small></div>
             <p><b>Aucune exécution</b> les jours fériés : le marché est irrationnel.</p>
           </div>
+          <div class="fc-card rev">
+            <div class="fc-tag">Très impactantes<small>à ne pas trader · 1 h 30</small></div>
+            <p>Je ne trade pas la sortie : j’attends que <b>la volatilité s’estompe, au moins 1 h 30</b>. Ces annonces <b>donnent la trajectoire au prix pour les prochaines semaines</b>.</p>
+          </div>
           <div class="fc-card cont">
-            <div class="fc-tag">Peu impactant<small>règle des 2 h</small></div>
-            <p>Annonce éco ou nouvelle, en pré-open ou en session : je regarde <b>où en est le prix 2 h avant la sortie</b> (détail ci-dessous).</p>
+            <div class="fc-tag">Les autres · pré-open Londres<small>2 h après la sortie</small></div>
+            <p>Je n’exécute que si le prix est dans ma zone <b>2 h après la sortie</b>. S’il y est <b>avant</b> : <b>rien pour la session</b>.</p>
           </div>
-          <div class="fc-card ret">
-            <div class="fc-tag">Impactant · pleine session<small>j’attends 1 h 30</small></div>
-            <p>Nouvelle ou annonce : j’attends que <b>la volatilité s’estompe, au moins 1 h 30</b>.</p>
-          </div>
-          <div class="fc-card ret">
-            <div class="fc-tag">Impactant · pré-open<small>j’attends 2 h</small></div>
-            <p>Nouvelle ou annonce : j’attends que <b>la volatilité s’estompe, au moins 2 h</b>.</p>
+          <div class="fc-card cont">
+            <div class="fc-tag">Les autres · sessions &amp; pré-open US<small>2 h avant au moins, ou 2 h après</small></div>
+            <p>Le prix doit être dans ma zone <b>au moins 2 h avant la sortie</b>, ou bien <b>2 h après la sortie</b>.</p>
           </div>
         </div>
 
-        <div class="fc-sub" style="margin-top:18px;">peu impactant · que faire selon où en est le prix</div>
-        <ul class="fc-list">
-          <li>Prix dans ma zone <b class="g">2 h ou plus avant la sortie</b> : <b class="g">j’exécute</b>.</li>
-          <li>Prix dans ma zone <b class="g">à moins de 2 h</b> : je <b class="g">patiente jusqu’à la sortie</b>.</li>
-          <li>Le prix m’a <b class="g">déjà donné mes confirmations</b> : j’attends la <b class="g">réintégration</b>, peu importe le chiffre.</li>
-          <li>Rien de tout cela n’a encore eu lieu : je <b class="g">laisse le prix suivre son cours</b> jusqu’à ce qu’il me permette d’exécuter.</li>
+        <div class="fc-sub" style="margin-top:18px;">les très impactantes · à ne pas trader</div>
+        <ul class="fc-list no">
+          <li><b>IPC</b>, <b>NFP</b>, <b>PCE</b></li>
+          <li><b>FOMC minutes</b> et <b>FOMC taux</b></li>
+          <li><b>Tous les rendez-vous sur les taux</b> du <b>GBP</b> et de l’<b>EUR</b></li>
+          <li><b>IPC GBP</b></li>
         </ul>
-        <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié, peu impactant, impactant ? Pré-open ou pleine session ? Le timing dépend de la réponse.</div>
+        <div class="fc-bubble">Ces annonces donnent la <b>trajectoire du prix pour les prochaines semaines</b>. Toutes les autres annonces, éco ou nouvelles, <b>n’en font pas partie</b> : elles suivent la règle des 2 h ci-dessous.</div>
+
+        <div class="fc-sub" style="margin-top:18px;">pour le reste · que faire selon le moment</div>
+        <ul class="fc-list">
+          <li><b class="g">Pré-open Londres</b> : prix dans ma zone <b class="g">2 h après la sortie</b> → <b class="g">j’exécute</b>. S’il y est avant → <b class="g">rien pour la session</b>.</li>
+          <li><b class="g">Sessions et pré-open US</b> : prix dans ma zone <b class="g">au moins 2 h avant la sortie</b> → <b class="g">j’exécute</b>.</li>
+          <li><b class="g">Sessions et pré-open US</b> : sinon, j’attends <b class="g">2 h après la sortie</b>.</li>
+        </ul>
+        <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié ? Très impactante ou non ? Pré-open Londres, session ou pré-open US ? Le timing dépend de la réponse.</div>
       </div>
 
       <!-- 07 RITUEL -->
@@ -1482,7 +1490,7 @@
           <li><i></i><span>Suis-je en <b>impulsion</b> ou en <b>retracement</b> ?</span></li>
           <li><i></i><span>Y a-t-il eu un <b>CISDCon</b> ou un <b>CISDRe</b> ?</span></li>
           <li><i></i><span>Suis-je dans ma <b>killzone</b>, avec mes confirmations d’exécution ?</span></li>
-          <li><i></i><span>Que dit le <b>calendrier fonda</b> du jour : férié, peu impactant (règle des 2 h) ou impactant (1 h 30 en session, 2 h en pré-open) ?</span></li>
+          <li><i></i><span>Que dit le <b>calendrier fonda</b> du jour : férié, <b>très impactante</b> (à ne pas trader, 1 h 30) ou autre annonce (règle des 2 h selon le moment) ?</span></li>
         </ul>
         <div class="fc-bubble">Si je ne peux pas répondre à une de ces questions, c’est que je ne suis pas prêt. Dans ce cas, la meilleure position est de ne rien faire.</div>
         <div class="fc-bubble warn"><b>Jamais</b> de trade les <b>jours fériés</b> : le marché est irrationnel. Et <b>jamais d’exécution en Asie sur le gold</b>.</div>
@@ -2004,9 +2012,10 @@
           <div class="reminder-red"><b>Rappel · tous actifs :</b> quand le prix vient <b>avec force</b> sur mes zones S&amp;D du mouvement de base <b>après qu'un narratif macro ou géopolitique a changé</b>, attention : il peut aller faire un <b>CISD</b>. C'est une <b>succession d'événements impactants</b>.</div>
           <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
             • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
-            • <b>Peu impactant</b> (annonce éco ou nouvelle) : prix dans ma zone <b>2 h ou plus avant la sortie</b> → j'exécute ; <b>à moins de 2 h</b> → je patiente jusqu'à la sortie ; si le prix m'a <b>déjà donné mes confirmations</b> → j'attends la <b>réintégration</b>, peu importe le chiffre ; si rien de tout cela n'a eu lieu → je laisse le prix suivre son cours jusqu'à ce qu'il me permette d'exécuter.<br>
-            • <b>Impactant en pleine session</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
-            • <b>Impactant en pré-open</b> : j'attends que la volatilité s'estompe, <b>au moins 2 h</b>.</div>
+            • <b>Très impactantes · à ne pas trader</b> : <b>IPC, NFP, FOMC minutes, FOMC taux, PCE</b>, tous les rendez-vous sur les taux du <b>GBP</b> et de l'<b>EUR</b>, et l'<b>IPC GBP</b>. Elles donnent la <b>trajectoire du prix pour les prochaines semaines</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
+            • <b>Toutes les autres</b> (annonce éco ou nouvelle) :<br>
+            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> → j'exécute ; s'il y est avant → <b>rien pour la session</b>.<br>
+            &nbsp;&nbsp;– <b>Sessions et pré-open US</b> : prix dans ma zone <b>au moins 2 h avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
             </div>
           </details>
           </div>
@@ -2139,9 +2148,10 @@
           <div class="reminder-red"><b>Rappel · tous actifs :</b> quand le prix vient <b>avec force</b> sur mes zones S&amp;D du mouvement de base <b>après qu'un narratif macro ou géopolitique a changé</b>, attention : il peut aller faire un <b>CISD</b>. C'est une <b>succession d'événements impactants</b>.</div>
           <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
             • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
-            • <b>Peu impactant</b> (annonce éco ou nouvelle) : prix dans ma zone <b>2 h ou plus avant la sortie</b> → j'exécute ; <b>à moins de 2 h</b> → je patiente jusqu'à la sortie ; si le prix m'a <b>déjà donné mes confirmations</b> → j'attends la <b>réintégration</b>, peu importe le chiffre ; si rien de tout cela n'a eu lieu → je laisse le prix suivre son cours jusqu'à ce qu'il me permette d'exécuter.<br>
-            • <b>Impactant en pleine session</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
-            • <b>Impactant en pré-open</b> : j'attends que la volatilité s'estompe, <b>au moins 2 h</b>.</div>
+            • <b>Très impactantes · à ne pas trader</b> : <b>IPC, NFP, FOMC minutes, FOMC taux, PCE</b>, tous les rendez-vous sur les taux du <b>GBP</b> et de l'<b>EUR</b>, et l'<b>IPC GBP</b>. Elles donnent la <b>trajectoire du prix pour les prochaines semaines</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
+            • <b>Toutes les autres</b> (annonce éco ou nouvelle) :<br>
+            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> → j'exécute ; s'il y est avant → <b>rien pour la session</b>.<br>
+            &nbsp;&nbsp;– <b>Sessions et pré-open US</b> : prix dans ma zone <b>au moins 2 h avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
             </div>
           </details>
           </div>
@@ -2212,9 +2222,10 @@
           <div class="reminder-red" id="revHoursReminder" style="display:none;"></div>
           <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
             • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
-            • <b>Peu impactant</b> (annonce éco ou nouvelle) : prix dans ma zone <b>2 h ou plus avant la sortie</b> → j'exécute ; <b>à moins de 2 h</b> → je patiente jusqu'à la sortie ; si le prix m'a <b>déjà donné mes confirmations</b> → j'attends la <b>réintégration</b>, peu importe le chiffre ; si rien de tout cela n'a eu lieu → je laisse le prix suivre son cours jusqu'à ce qu'il me permette d'exécuter.<br>
-            • <b>Impactant en pleine session</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
-            • <b>Impactant en pré-open</b> : j'attends que la volatilité s'estompe, <b>au moins 2 h</b>.</div>
+            • <b>Très impactantes · à ne pas trader</b> : <b>IPC, NFP, FOMC minutes, FOMC taux, PCE</b>, tous les rendez-vous sur les taux du <b>GBP</b> et de l'<b>EUR</b>, et l'<b>IPC GBP</b>. Elles donnent la <b>trajectoire du prix pour les prochaines semaines</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
+            • <b>Toutes les autres</b> (annonce éco ou nouvelle) :<br>
+            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> → j'exécute ; s'il y est avant → <b>rien pour la session</b>.<br>
+            &nbsp;&nbsp;– <b>Sessions et pré-open US</b> : prix dans ma zone <b>au moins 2 h avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
           <div class="reminder-red">Si mes conditions ne sont pas remplies : <b>je laisse le prix suivre son cours</b>, peu importe l'état du compte. Pas de FOMO.</div>
           <div class="section-label">checklist reversal</div>
           <div class="form-grid">
