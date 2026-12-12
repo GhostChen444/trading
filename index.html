@@ -6,7 +6,7 @@
 <title>Carnet — Journal de Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -33,9 +33,9 @@
     --blue-soft:rgba(112,150,181,0.14);
     --gray:#6B7076;
     --gray-soft:rgba(107,112,118,0.14);
-    --serif:'Fraunces', Georgia, serif;
-    --sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --mono:'IBM Plex Mono', 'Courier New', monospace;
+    --serif:'Oxanium', 'Space Grotesk', sans-serif;
+    --sans:'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:'JetBrains Mono', 'Courier New', monospace;
     --r:3px;
   }
 
@@ -455,7 +455,7 @@
   body[data-view="picker"] #viewPicker{display:block;}
   body[data-view="setup"] #viewSetup{display:flex;}
   body[data-view="app"] .wrap{display:block;}
-  #viewPicker{min-height:100vh;}
+  #viewPicker{display:none; min-height:100vh;}
   .pick-wrap{max-width:900px; margin:0 auto; padding:28px 20px 80px;}
   .pick-head{display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:14px; padding-bottom:22px; margin-bottom:28px; border-bottom:1px solid var(--border-soft);}
   .pick-title{font-family:var(--serif); font-weight:500; font-size:24px; margin:0 0 6px;}
@@ -906,11 +906,41 @@
   #agTypeBox{display:flex; gap:18px; flex-wrap:wrap;}
   #agTypeBox label{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text); font-family:inherit; cursor:pointer;}
   #agTypeBox input{width:auto; margin:0; padding:0; accent-color:var(--gold);}
+
+  /* ---------- onglet « Prise de notes » ---------- */
+  .maintabs button.mt-notes{display:inline-flex; align-items:center; gap:7px;}
+  .maintabs button.mt-notes svg{width:15px; height:15px; flex:0 0 auto;}
+  #notesView{padding:0; overflow:hidden;}
+  .nt-wrap{display:grid; grid-template-columns:270px minmax(0,1fr); min-height:62vh;}
+  .nt-side{border-right:1px solid var(--border-soft); display:flex; flex-direction:column; min-width:0;}
+  .nt-side-head{display:flex; gap:8px; padding:14px; border-bottom:1px solid var(--border-soft);}
+  .nt-side-head input{flex:1; min-width:0; background:var(--bg-2); border:1px solid var(--border); color:var(--text); border-radius:var(--r); padding:7px 10px; outline:none; font-size:13px;}
+  .nt-side-head input:focus{border-color:var(--gold-soft);}
+  .nt-list{overflow:auto; max-height:70vh; flex:1;}
+  .nt-item{display:block; width:100%; text-align:left; background:transparent; border:none; border-bottom:1px solid var(--border-soft); border-left:3px solid transparent; color:var(--text); padding:12px 14px; cursor:pointer;}
+  .nt-item:hover{background:rgba(217,179,95,.05);}
+  .nt-item.active{background:rgba(200,155,74,.09); border-left-color:var(--gold);}
+  .nt-item b{display:block; font-family:var(--serif); font-weight:600; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .nt-item small{display:block; font-family:var(--mono); font-size:10.5px; color:var(--text-faint); margin-top:2px;}
+  .nt-item span{display:block; font-size:12px; color:var(--text-dim); margin-top:4px; max-height:2.9em; overflow:hidden; line-height:1.45;}
+  .nt-empty{padding:26px 16px; color:var(--text-faint); font-size:13px; text-align:center; line-height:1.6;}
+  .nt-main{display:flex; flex-direction:column; padding:18px 22px 22px; min-width:0;}
+  .nt-bar{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .nt-bar .nt-saved{margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--text-faint);}
+  .nt-title{width:100%; background:transparent; border:none; border-bottom:1px solid var(--border-soft); color:var(--text); font-family:var(--serif); font-weight:600; font-size:24px; padding:6px 0 10px; outline:none; letter-spacing:.01em;}
+  .nt-title:focus{border-bottom-color:var(--gold-soft);}
+  .nt-body{flex:1; width:100%; min-height:46vh; max-height:none; margin-top:14px; background:transparent; border:none; color:var(--text); font-size:14.5px; line-height:1.75; resize:none; outline:none; field-sizing:fixed;}
+  .nt-placeholder{margin:auto; text-align:center; color:var(--text-faint); font-size:13.5px; line-height:1.7;}
+  @media (max-width:760px){
+    .nt-wrap{grid-template-columns:minmax(0,1fr);}
+    .nt-side{border-right:none; border-bottom:1px solid var(--border-soft);}
+    .nt-list{max-height:200px;}
+    .nt-body{min-height:40vh;}
+  }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <style id="futurTheme">
   /* ===== Thème futuriste (couche additive, retirable en supprimant ce bloc, #futurBg, #futurTicker et le script « futur ») ===== */
-  :root{ --neon:#d9b35f; --neon2:#5fd3c8; --neon3:#7a8cff; --orb:'Orbitron', var(--sans); }
+  :root{ --neon:#d9b35f; --neon2:#5fd3c8; --neon3:#7a8cff; --orb:'Oxanium', var(--sans); }
   #futurBg{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:radial-gradient(1200px 700px at 50% -10%, #12181c 0%, var(--bg) 60%);}
   #futurBg .blob{position:absolute; width:46vmax; height:46vmax; border-radius:50%; filter:blur(90px); opacity:.20; animation:fDrift 26s ease-in-out infinite alternate;}
   #futurBg .b1{background:var(--neon); left:-12vmax; top:-14vmax;}
@@ -926,7 +956,7 @@
 
   /* bandeau slogan */
   #futurHero{position:relative; text-align:center; padding:26px 12px 18px; margin:0 0 6px;}
-  #futurHero .words{font-family:var(--orb); font-weight:900; letter-spacing:.34em; text-transform:uppercase; font-size:clamp(15px,3.2vw,30px);
+  #futurHero .words{font-family:var(--orb); font-weight:800; letter-spacing:.34em; text-transform:uppercase; font-size:clamp(15px,3.2vw,30px);
     background:linear-gradient(100deg, var(--neon), #fff 30%, var(--neon2) 55%, var(--neon3) 80%, var(--neon)); background-size:260% 100%;
     -webkit-background-clip:text; background-clip:text; color:transparent; animation:fShine 7s linear infinite; filter:drop-shadow(0 0 14px rgba(217,179,95,.35));}
   #futurHero .words i{font-style:normal; margin:0 .5em; opacity:.55;}
@@ -1042,6 +1072,20 @@
     .weekdays{font-size:9px;} .day-pnl{font-size:8px;}
     #futurHero .words{letter-spacing:.12em;}
   }
+
+
+  /* --- barre d'onglets : défilement horizontal au lieu d'être coupée --- */
+  .maintabs{overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; overscroll-behavior-x:contain;}
+  .maintabs::-webkit-scrollbar{display:none;}
+  .maintabs button{flex:0 0 auto; white-space:nowrap; margin-bottom:0; scroll-snap-align:center; min-height:42px;}
+  @media (max-width:560px){
+    .maintabs{margin:-4px -2px 16px; padding:0 2px;}
+    .maintabs button{padding:10px 13px; font-size:13.5px;}
+    .nt-title{font-size:20px !important;}
+    .nt-main{padding:14px 14px 18px;}
+    .nt-bar .btn{padding:8px 12px;}
+  }
+  @media (hover:none){ .card:hover,.stats-card:hover,.acc-card:hover,.day-cell:hover,.trade-row:hover{transform:none;} }
 
   /* --- grands écrans --- */
   @media (min-width:1400px){
@@ -1198,6 +1242,7 @@
   </header>
 
   <nav class="maintabs" id="mainTabs">
+    <button type="button" class="mt-notes" data-mtab="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18"/><path d="M3.5 7H6M3.5 12H6M3.5 17H6"/><path d="M10 8h5M10 12h5"/></svg>Prise de notes<span class="mt-count" id="notesTabCount"></span></button>
     <button type="button" class="active" data-mtab="cal">Calendrier</button>
     <button type="button" data-mtab="agenda">Grandes lignes<span class="mt-count" id="agendaTabCount"></span></button>
     <button type="button" data-mtab="missed">Setups loupés<span class="mt-count" id="missedTabCount"></span></button>
@@ -1206,6 +1251,19 @@
     <button type="button" data-mtab="fil">Fil conducteur</button>
   </nav>
 
+
+  <section class="card" id="notesView" style="display:none;">
+    <div class="nt-wrap">
+      <aside class="nt-side">
+        <div class="nt-side-head">
+          <input type="search" id="ntSearch" placeholder="Rechercher…" aria-label="Rechercher dans les notes">
+          <button type="button" class="btn primary" id="ntNew">+ Note</button>
+        </div>
+        <div class="nt-list" id="ntList"></div>
+      </aside>
+      <div class="nt-main" id="ntMain"></div>
+    </div>
+  </section>
 
   <section class="card" id="filView" style="display:none;">
     <div class="fc-hero">
@@ -1242,6 +1300,25 @@
         <div class="fc-bubble warn"><b>Rappel CISDRe :</b> tant que le CISD libère des traps sans faire de <b>nouveau swing high ou low éligible</b>, la tendance n’est pas encore effective : attention à ce que le marché refasse un <b class="r">CISDRe</b>. Si la tendance est confirmée par un <b>SL ou SH éligible</b>, le prochain CISDRe est à surveiller sur le <b>dernier SH ou SL à l’origine du CISDCon</b>, c’est-à-dire sur le SH ou SL de confirmation.</div>
         <div class="fc-bubble">Un nom, un rôle : <b>Con</b> = je continue avec la tendance, <b>Re</b> = ça change quelque chose (retournement ou retracement). Avant de nommer un mouvement, demande-toi lequel des deux c’est.</div>
         <div class="fc-bubble warn">CHOCHRe incomplet = pas de CHOCHRe. S’il manque une pièce, je ne le valide pas et je n’agis pas.</div>
+
+        <div class="fc-sub" style="margin-top:18px;">CISDCon (BOS) · CISDRe — quand sont-ils effectifs&nbsp;?</div>
+        <div class="fc-grid">
+          <div class="fc-card cont">
+            <div class="fc-tag">CISD<b style="color:var(--green)">Con</b><small>(BOS)</small></div>
+            <ul class="fc-list">
+              <li>Le BOS <b>verrouille le point qui rendra le CISDRe effectif</b> et il dira si la <b>zone de S&amp;D est éligible</b> (faire attention aux <b>zones trap</b>), donc si le BOS est éligible également.</li>
+              <li>Le BOS nous donne les <b>extrémités de la structure précédente</b> afin de <b>délimiter l’OTE</b> et savoir où un CISDRe a lieu, mais aussi <b>anticiper les traps</b>.</li>
+              <li>Le BOS est <b>effectif</b> une fois qu’il <b>récupère au corps</b> tous les points et liquidités non récupérés au corps.</li>
+              <li>Après le BOS, <b>tous les points émis</b>, récupérés au corps ou non, sont <b>une extrémité d’une structure</b>.</li>
+            </ul>
+          </div>
+          <div class="fc-card rev">
+            <div class="fc-tag">CISD<b style="color:var(--red)">Re</b><small>effectivité</small></div>
+            <ul class="fc-list">
+              <li>Le CISDRe est <b>effectif</b> une fois que le prix <b>récupère au corps le point de la précédente structure</b> qui sert de référence au CISDRe.</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <!-- 02 STRUCTURE -->
@@ -1466,6 +1543,8 @@
       <textarea id="agReview" placeholder="Bilan de la semaine…" style="display:none;"></textarea>
     </div>
     <div class="ag-nb"><b>NB :</b> ces biais sont <b>temporaires</b>. Ils ne sont à prendre en compte que si la <b>technique ne montre aucun changement d’état de délivrance</b>, donc <b>aucun changement de tendance</b>.</div>
+    <div class="ag-nb"><b>NB :</b> une fois que le <b>dollar change de structure</b>, fais attention à tes zones : <b>elles ne sont plus valables</b>, car un <b>événement</b> en est sûrement la cause.</div>
+    <div class="ag-nb"><b>NB :</b> si le <b>dollar change de structure en cours de semaine</b>, ne te fie plus au biais prédit lors de ta revue hebdomadaire et <b>place-toi en fonction du nouveau biais</b>.</div>
     </div>
     <div id="agFollowPane" style="display:none;">
       <div class="ag-follow-form">
@@ -1948,6 +2027,10 @@
           </div>
 
           <div class="section-label">setup — supply &amp; demand en killzone</div>
+          <div class="reminder"><b>Si le prix délivre deux FVG en killzone</b>, je me positionne en <b>corrélation avec le dollar</b> et j’agis comme suit :<br>
+            • <b>Le dollar donne ses confirmations avant la paire</b> : j’attends la paire et j’entre <b>après ses confirmations</b>.<br>
+            • <b>La paire donne ses confirmations avant le dollar</b> : j’attends le dollar et j’entre <b>directement</b>.<br>
+            <b>C’est vraiment un cas exceptionnel.</b></div>
           <div class="form-grid">
             <div class="field"><label for="s_dir">Zone repérée</label><select id="s_dir"><option value="">— choisir —</option><option value="demand">Demand</option><option value="supply">Supply</option></select></div>
             <div class="field"><label for="s_type">Type de zone (OB ou FVG, jamais les deux)</label><select id="s_type"><option value="">— choisir —</option><option value="OB">OB</option><option value="FVG">FVG</option></select></div>
@@ -3002,7 +3085,7 @@
   // Modèle de données
   // =====================================================================
   function newId(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-  function emptyRoot(){ return { version:2, accounts:[], meta:{ lastSaved:null }, agenda:[], agendaReviews:{}, agendaSnap:{}, agendaMonthly:{}, agendaRvUi:{}, agendaFollow:[], aggressive:[], aggrNotes:[], missed:[] }; }
+  function emptyRoot(){ return { version:2, accounts:[], meta:{ lastSaved:null }, agenda:[], agendaReviews:{}, agendaSnap:{}, agendaMonthly:{}, agendaRvUi:{}, agendaFollow:[], notes:[], aggressive:[], aggrNotes:[], missed:[] }; }
   function defaultAccountSettings(){ return { broker:"", currency:"USD", initial:10000, leverage:"", risk:1 }; }
 
   function isValidRoot(obj){
@@ -3036,6 +3119,7 @@
     if(!Array.isArray(out.strategies)) out.strategies = [];
     if(!Array.isArray(out.agenda)) out.agenda = [];
     if(!Array.isArray(out.agendaFollow)) out.agendaFollow = [];
+    if(!Array.isArray(out.notes)) out.notes = [];
     if(!Array.isArray(out.aggressive)) out.aggressive = [];
     if(!Array.isArray(out.aggrNotes)) out.aggrNotes = [];
     if(!Array.isArray(out.missed)) out.missed = [];
@@ -3375,6 +3459,7 @@
     renderStatsGlobal();
     if(typeof updateTrapTabCount === "function"){ if(mainTab === "traps" && !fromTraps) renderTrapsTab(); else updateTrapTabCount(); }
     if(mainTab === "agenda" && typeof renderAgenda === "function") renderAgenda();
+    if(mainTab === "notes" && typeof renderNotes === "function" && !(document.activeElement && $("notesView").contains(document.activeElement))) renderNotes();
   }
 
   function renderBrand(){
@@ -4921,8 +5006,9 @@
     return wd[d.getDay()] + " " + parseInt(p[2]) + " " + MONTHS_FR[parseInt(p[1])-1].toLowerCase() + " " + p[0];
   }
   function setMainTab(tab){
+    if(mainTab === "notes" && tab !== "notes" && typeof ntFlush === "function") ntFlush();
     if(mainTab === "agenda" && tab !== "agenda" && typeof agFlushReview === "function") agFlushReview();
-    mainTab = ({ traps:1, fil:1, agenda:1, aggr:1, missed:1 })[tab] ? tab : "cal";
+    mainTab = ({ traps:1, fil:1, agenda:1, aggr:1, missed:1, notes:1 })[tab] ? tab : "cal";
     document.querySelectorAll("#mainTabs button").forEach(function(b){
       b.classList.toggle("active", b.getAttribute("data-mtab") === mainTab);
     });
@@ -4932,6 +5018,10 @@
     $("agendaView").style.display = mainTab === "agenda" ? "" : "none";
     $("aggrView").style.display = mainTab === "aggr" ? "" : "none";
     $("missedView").style.display = mainTab === "missed" ? "" : "none";
+    $("notesView").style.display = mainTab === "notes" ? "" : "none";
+    (function(){ var nav = $("mainTabs"), ab = nav && nav.querySelector("button.active");
+      if(ab && nav.scrollWidth > nav.clientWidth){ var l = ab.offsetLeft - (nav.clientWidth - ab.offsetWidth)/2; if(nav.scrollTo) nav.scrollTo({ left:Math.max(0,l), behavior:"smooth" }); else nav.scrollLeft = Math.max(0,l); } })();
+    if(mainTab === "notes") renderNotes();
     if(mainTab === "traps") renderTrapsTab();
     if(mainTab === "agenda") renderAgenda();
     if(mainTab === "aggr") renderAggr();
@@ -5055,6 +5145,90 @@
       box.appendChild(item);
     });
   }
+
+  // =====================================================================
+  // Onglet « Prise de notes » : carnet libre (données globales, root.notes)
+  // =====================================================================
+  var ntActiveId = null, ntTimer = null, ntQuery = "";
+  function ntList(){ if(!root) return []; if(!Array.isArray(root.notes)) root.notes = []; return root.notes; }
+  function ntFind(id){ var l = ntList(); for(var i=0;i<l.length;i++){ if(l[i].id === id) return l[i]; } return null; }
+  function ntFmt(ts){
+    if(!ts) return "";
+    var d = new Date(ts);
+    if(isNaN(d.getTime())) return "";
+    return String(d.getDate()).padStart(2,"0") + "/" + String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear() + " · " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  function ntSaveNow(){
+    clearTimeout(ntTimer); ntTimer = null;
+    persist();
+    var el = $("ntSaved"); if(el) el.textContent = "Enregistré";
+  }
+  function ntQueueSave(){
+    var el = $("ntSaved"); if(el) el.textContent = "Modification…";
+    clearTimeout(ntTimer);
+    ntTimer = setTimeout(ntSaveNow, 600);
+  }
+  function renderNotes(){
+    if(!root) return;
+    var notes = ntList().slice().sort(function(a,b){ return (b.updated || "").localeCompare(a.updated || ""); });
+    $("notesTabCount").textContent = notes.length ? notes.length : "";
+    if(ntActiveId && !ntFind(ntActiveId)) ntActiveId = null;
+    if(!ntActiveId && notes.length) ntActiveId = notes[0].id;
+    var q = ntQuery.trim().toLowerCase();
+    var shown = q ? notes.filter(function(n){ return ((n.title || "") + " " + (n.body || "")).toLowerCase().indexOf(q) >= 0; }) : notes;
+    var box = $("ntList"); box.textContent = "";
+    if(!shown.length){
+      var e = document.createElement("div"); e.className = "nt-empty";
+      e.textContent = notes.length ? "Aucune note ne correspond." : "Aucune note pour l’instant. Clique sur « + Note » pour commencer.";
+      box.appendChild(e);
+    }
+    shown.forEach(function(n){
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "nt-item" + (n.id === ntActiveId ? " active" : "");
+      var h = document.createElement("b"); h.textContent = n.title || "Sans titre";
+      var s = document.createElement("small"); s.textContent = ntFmt(n.updated);
+      var p = document.createElement("span"); p.textContent = (n.body || "").replace(/\s+/g, " ").slice(0, 110);
+      b.appendChild(h); b.appendChild(s); if(n.body) b.appendChild(p);
+      b.addEventListener("click", function(){ ntFlush(); ntActiveId = n.id; renderNotes(); });
+      box.appendChild(b);
+    });
+    var main = $("ntMain"); main.textContent = "";
+    var cur = ntActiveId ? ntFind(ntActiveId) : null;
+    if(!cur){
+      var ph = document.createElement("div"); ph.className = "nt-placeholder";
+      ph.textContent = "Ton carnet est vide. Crée une note pour y mettre tes idées, rappels et observations.";
+      main.appendChild(ph); return;
+    }
+    var bar = document.createElement("div"); bar.className = "nt-bar";
+    var del = document.createElement("button"); del.type = "button"; del.className = "btn"; del.textContent = "Supprimer";
+    var saved = document.createElement("span"); saved.className = "nt-saved"; saved.id = "ntSaved"; saved.textContent = cur.updated ? "Modifié le " + ntFmt(cur.updated) : "";
+    bar.appendChild(del); bar.appendChild(saved);
+    var title = document.createElement("input"); title.type = "text"; title.className = "nt-title"; title.placeholder = "Titre"; title.value = cur.title || "";
+    var body = document.createElement("textarea"); body.className = "nt-body"; body.placeholder = "Écris ici…"; body.value = cur.body || "";
+    function onEdit(){
+      cur.title = title.value; cur.body = body.value; cur.updated = new Date().toISOString();
+      ntQueueSave();
+    }
+    title.addEventListener("input", onEdit);
+    body.addEventListener("input", onEdit);
+    del.addEventListener("click", function(){
+      if(!confirm("Supprimer cette note ?")) return;
+      root.notes = ntList().filter(function(x){ return x.id !== cur.id; });
+      ntActiveId = null; ntSaveNow(); renderNotes();
+    });
+    main.appendChild(bar); main.appendChild(title); main.appendChild(body);
+  }
+  function ntFlush(){ if(ntTimer){ ntSaveNow(); } }
+  $("ntNew").addEventListener("click", function(){
+    if(!root) return;
+    ntFlush();
+    var n = { id:newId("n_"), title:"", body:"", created:new Date().toISOString(), updated:new Date().toISOString() };
+    ntList().push(n); ntActiveId = n.id; ntQuery = ""; $("ntSearch").value = "";
+    ntSaveNow(); renderNotes();
+    var t = document.querySelector("#ntMain .nt-title"); if(t) t.focus();
+  });
+  $("ntSearch").addEventListener("input", function(){ ntQuery = this.value; renderNotes(); });
+  window.addEventListener("beforeunload", ntFlush);
   document.querySelectorAll("#fcRitual li").forEach(function(li){ li.addEventListener("click", function(){ li.classList.toggle("done"); }); });
   document.querySelectorAll("#mainTabs button").forEach(function(b){
     b.addEventListener("click", function(){ setMainTab(this.getAttribute("data-mtab")); });
