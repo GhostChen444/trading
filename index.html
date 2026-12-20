@@ -634,6 +634,16 @@
   @keyframes tzPulse{0%{transform:scale(.6); opacity:.9;} 100%{transform:scale(2.6); opacity:0;}}
   @keyframes tzBlink{50%{opacity:.25;}}
   @media (prefers-reduced-motion: reduce){ .tz-draw{animation:none; stroke-dashoffset:0;} .tz-fade,.tz-fade2{animation:none; opacity:1;} .tz-scan,.tz-pulse,.tz-bar i{animation:none;} .tz-scan{opacity:0;} }
+  /* pd arrays */
+  .pd-row{display:grid; grid-template-columns:1.1fr 1.6fr 1.3fr; gap:0; border-top:1px solid rgba(79,214,230,0.14); font-size:12.5px; line-height:1.5; color:var(--text-dim);}
+  .pd-row > div{padding:11px 14px;}
+  .pd-row > div + div{border-left:1px solid rgba(79,214,230,0.10);}
+  .pd-row.pd-head{border-top:0; font-family:var(--mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--text-faint); background:rgba(79,214,230,0.04);}
+  .pd-row b{color:var(--text); font-weight:600;}
+  .pd-row .pd-nas{color:#6FE3A0;}
+  .pd-row .pd-nas b{color:#6FE3A0;}
+  .pd-name{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:#4FD6E6 !important;}
+  @media (max-width:640px){ .pd-row{grid-template-columns:1fr;} .pd-row > div + div{border-left:0; border-top:1px dashed rgba(79,214,230,0.12);} .pd-row.pd-head{display:none;} }
   .fc-ritual{margin:14px 0 0; max-width:680px; background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:6px 0;}
   .fc-ritual li{list-style:none; display:flex; gap:12px; align-items:flex-start; padding:11px 16px; font-size:13.5px; line-height:1.5; color:var(--text); cursor:pointer; user-select:none; border-bottom:1px solid var(--border-soft);}
   .fc-ritual li:last-child{border-bottom:0;}
@@ -1546,9 +1556,40 @@
         <div class="fc-bubble warn">« <b>Potentiellement</b> » n’est pas « <b>acquis</b> » : tant que je suis en zone trap, rien ne change.</div>
       </div>
 
-      <!-- 04 MOUVEMENTS DE BASE -->
+      <!-- 04 PD ARRAYS -->
       <div class="fc-step">
         <div class="fc-node"><span>04</span></div>
+        <h3>PD arrays</h3>
+        <div class="fc-sub">les zones que je lis : OB, écarts de prix, OB react</div>
+        <div class="fc-grid">
+          <div class="fc-card rev">
+            <div class="fc-tag">OB<small>order block</small></div>
+            <p>Les <b>dernières bougies contreparties d’un mouvement</b>, seules ou ayant <b>récupéré les liquidités de toutes celles de sa partie</b>.</p>
+          </div>
+          <div class="fc-card ret">
+            <div class="fc-tag">Écarts de prix<small>déséquilibres</small></div>
+            <p>Les <b>déséquilibres</b> : le <b>FVG</b> et l’<b>imbalance</b>.</p>
+          </div>
+        </div>
+        <ul class="fc-list">
+          <li><b class="g">Imbalance</b> : un <b class="g">OB délivrant un écart de prix</b>. La <b class="g">première bougie de réaction</b> doit au moins être en <b class="g">killzone</b>, session ou pré-open.</li>
+          <li><b class="g">FVG</b> : un écart de prix formé par <b class="g">trois bougies de la même partie</b>, dont la <b class="g">première</b> doit au moins être en <b class="g">killzone</b>, session ou pré-open.</li>
+          <li><b class="g">OB react</b> : celui qui fait un OB <b class="g">accompagné d’un FVG</b>. L’<b class="g">OB</b> doit au moins être en <b class="g">killzone</b>.</li>
+        </ul>
+
+        <div class="tz-hud" style="margin-top:18px;">
+          <div class="tz-bar"><span><i></i>pd arrays · règle de killzone</span><span>tous actifs · nasdaq</span></div>
+          <div class="pd-row pd-head"><div>élément</div><div>tous actifs</div><div>Nasdaq</div></div>
+          <div class="pd-row"><div class="pd-name">IMBALANCE</div><div><b>Première bougie de réaction</b> au moins en killzone, session ou pré-open.</div><div class="pd-nas"><b>L’OB de l’imbalance</b> en session US.</div></div>
+          <div class="pd-row"><div class="pd-name">FVG</div><div><b>Première bougie</b> (des trois, même partie) au moins en killzone, session ou pré-open.</div><div class="pd-nas"><b>Première bougie du FVG</b> en session US.</div></div>
+          <div class="pd-row"><div class="pd-name">OB REACT</div><div><b>L’OB</b> au moins en killzone.</div><div class="pd-nas"><b>L’OB react</b> en session US.</div></div>
+        </div>
+        <div class="fc-bubble warn"><b>Nasdaq :</b> tous les éléments clés des PD arrays doivent être en <b>sessions US</b> : l’<b>OB de l’imbalance</b>, l’<b>OB react</b> et la <b>première bougie du FVG</b>.</div>
+      </div>
+
+      <!-- 05 MOUVEMENTS DE BASE -->
+      <div class="fc-step">
+        <div class="fc-node"><span>05</span></div>
         <h3>Les mouvements de base</h3>
         <div class="fc-sub">les quatre temps, dans l’ordre</div>
         <div class="fc-ideal">
@@ -1589,9 +1630,9 @@
         <div class="fc-bubble warn">Tant que le prix n’est pas sorti du trap par ce BOS n+1, rien ne change : pas de trade sur le trap, et la structure précédente reste la référence. <b>« Potentiellement » n’est pas « acquis ».</b></div>
       </div>
 
-      <!-- 05 IMPULSIONS -->
+      <!-- 06 IMPULSIONS -->
       <div class="fc-step">
-        <div class="fc-node"><span>05</span></div>
+        <div class="fc-node"><span>06</span></div>
         <h3>Sous-tendance 1 · les impulsions</h3>
         <div class="fc-sub">sous-mouvements de base · les règles changent</div>
         <ol class="fc-seq">
@@ -1605,9 +1646,9 @@
         <div class="fc-bubble warn">Un CISDCon confirme la continuation, mais il ne m’autorise pas à entrer partout. Je ne cours pas après une impulsion : j’attends ma zone, ma killzone et mes confirmations d’exécution.</div>
       </div>
 
-      <!-- 06 RETRACEMENTS -->
+      <!-- 07 RETRACEMENTS -->
       <div class="fc-step">
-        <div class="fc-node"><span>06</span></div>
+        <div class="fc-node"><span>07</span></div>
         <h3>Sous-tendance 2 · les retracements</h3>
         <div class="fc-sub">même config : AMD, zone et 50 % du fibo</div>
         <p>Pour confirmer, <b class="g">les traps sont considérés comme des structures après leur BOS</b>. Le CHOCHRe se fait donc <b class="g">uniquement sur un trap</b> : c’est lui qui <b class="g">annonce le retracement</b>, et il est <b class="g">toujours exécuté en OTE</b>.</p>
@@ -1627,7 +1668,7 @@
           <li><b>Repérer la zone trap</b> et sa structure</li>
           <li><b>Liquidation effective de la zone trap</b> (CHOCHRe) · étapes de liquidation : voir confirmation</li>
           <li><b>Zone de S&amp;D en killzone</b> repérée</li>
-          <li><b>AMD effectif</b> : le prix n’est pas encore revenu à l’équilibre de la précédente structure, j’entre et je vais chercher les <b>50 % du fibo</b> (l’équilibre en question)</li>
+          <li><b>Avoir l’AMD effectif</b> : le prix n’est pas encore revenu à l’équilibre de la précédente structure, j’entre et je vais chercher les <b>50 % du fibo de la précédente structure</b> (l’équilibre en question)</li>
         </ol>
         <div class="fc-bubble warn">Quand le prix délivre une <b>zone trap</b> en faisant un <b>BOS trap</b>, la <b>zone trap doit être totalement liquidée</b>. J’attends ensuite les <b>zones d’exécution</b> : <b>de base</b>, en <b>reversal de retracement</b> ou celle de la <b>continuation de tendance</b>.</div>
         <div class="fc-bubble"><b>NB :</b> un trap est effectif si le BOS nous montre que <b>le plus bas de la prochaine structure n’a pas été en OTE</b> (le plus haut, en baissier). En gros, <b>le BOS trap nous dit où est la zone trap</b>.</div>
@@ -1638,9 +1679,9 @@
         <div class="fc-bubble warn">Gestion sur un retracement : <b>le même % qu’en tendance</b>, réparti en <b>3 lots</b> (60/20/20 sur 1 %, 70/15/15 sur 1,5 %). Lot 1 clôturé à 1:1 (TradingView), lot 2 pour la protection Asian, lot 3 suit le mouvement jusqu’au bout, target 50 % du fibo.</div>
       </div>
 
-      <!-- 07 TIMING FONDA -->
+      <!-- 08 TIMING FONDA -->
       <div class="fc-step">
-        <div class="fc-node"><span>07</span></div>
+        <div class="fc-node"><span>08</span></div>
         <h3>Timing d’exécution · calendrier fonda</h3>
         <div class="fc-sub">la structure me dit où, le calendrier fonda me dit quand</div>
         <div class="fc-bubble"><b>Plage d’exécution</b> : de <b>6h UTC à 19h30 UTC</b>. Les jours ordinaires, pour un actif <b>sans nouvelle impactante</b>, je suis cette plage horaire. Si le calendrier <b>Forex Factory</b> marque une nouvelle impactante (chiffres <b>orange ou rouges</b>), je suis les indications ci-dessous.</div>
@@ -1702,9 +1743,9 @@
         <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié ? Très impactante ou non ? Pré-open Londres, session Londres, pré-open US ou session US ? Le timing dépend de la réponse. Sans nouvelle impactante, je reste dans la plage <b>6h–19h30 UTC</b>.</div>
       </div>
 
-      <!-- 08 RITUEL -->
+      <!-- 09 RITUEL -->
       <div class="fc-step">
-        <div class="fc-node"><span>08</span></div>
+        <div class="fc-node"><span>09</span></div>
         <h3>Le rituel du jour</h3>
         <div class="fc-sub">six questions avant de toucher une exécution (clique pour cocher)</div>
         <ul class="fc-ritual" id="fcRitual">
