@@ -1391,7 +1391,7 @@
               <li>Le BOS <b>verrouille le point qui rendra le CISDRe effectif</b> et il dira si la <b>zone de S&amp;D est éligible</b> (faire attention aux <b>zones trap</b>), donc si le BOS est éligible également.</li>
               <li>Le BOS nous donne les <b>extrémités de la structure précédente</b> afin de <b>délimiter l’OTE</b> et savoir où un CISDRe a lieu, mais aussi <b>anticiper les traps</b>.</li>
               <li>Le BOS est <b>effectif</b> une fois qu’il <b>récupère au corps</b> tous les points et liquidités non récupérés au corps.</li>
-              <li>Après le BOS, <b>tous les points émis</b>, récupérés au corps ou non, sont <b>une extrémité d’une structure</b>.</li>
+              <li>Toutes les <b>liquidités récupérées au corps</b> rendant le BOS effectif et le <b>point annonçant le CISDRe</b> sont les <b>2 extrémités d’une structure</b>.</li>
             </ul>
           </div>
           <div class="fc-card rev">
@@ -1518,11 +1518,12 @@
         <div class="fc-node"><span>06</span></div>
         <h3>Timing d’exécution · calendrier fonda</h3>
         <div class="fc-sub">la structure me dit où, le calendrier fonda me dit quand</div>
+        <div class="fc-bubble"><b>Plage d’exécution</b> : de <b>6h UTC à 19h30 UTC</b>. Les jours ordinaires, pour un actif <b>sans nouvelle impactante</b>, je suis cette plage horaire. Si le calendrier <b>Forex Factory</b> marque une nouvelle impactante (chiffres <b>orange ou rouges</b>), je suis les indications ci-dessous.</div>
         <p>Trois critères à lire avant d’exécuter :</p>
         <ul class="fc-list">
           <li><b class="g">Impact</b> : très impactante pour le dollar (à ne pas trader) ou non.</li>
           <li><b class="g">Nature</b> : annonce éco ou nouvelle.</li>
-          <li><b class="g">Moment</b> : pré-open Londres, session, ou pré-open US.</li>
+          <li><b class="g">Moment</b> : pré-open Londres, session Londres, pré-open US ou session US.</li>
         </ul>
         <div class="fc-grid">
           <div class="fc-card rev">
@@ -1530,16 +1531,28 @@
             <p><b>Aucune exécution</b> les jours fériés : le marché est irrationnel.</p>
           </div>
           <div class="fc-card rev">
-            <div class="fc-tag">Très impactantes · dollar<small>à ne pas trader · 1 h 30</small></div>
-            <p>Je ne trade pas la sortie : j’attends que <b>la volatilité s’estompe, au moins 1 h 30</b>. Seules les annonces du <b>dollar</b> en font partie : elles peuvent <b>faire changer la tendance</b> et <b>donnent la trajectoire au prix pour les prochaines semaines</b>.</p>
+            <div class="fc-tag">Très impactantes · dollar<small>à ne pas trader</small></div>
+            <p>Je ne trade pas la sortie. Seules les annonces du <b>dollar</b> en font partie : elles peuvent <b>faire changer la tendance</b> et <b>donnent la trajectoire au prix pour les prochaines semaines</b>.</p>
           </div>
           <div class="fc-card cont">
             <div class="fc-tag">Les autres (EUR, GBP…) · pré-open Londres<small>2 h après la sortie</small></div>
-            <p>Je n’exécute que si le prix est dans ma zone <b>2 h après la sortie</b>. S’il y est <b>avant</b> : <b>rien pour la session</b>.</p>
+            <p>Je n’exécute que si le prix est dans ma zone <b>2 h après la sortie</b> au moins (laisser le bruit de Londres passer). S’il y est <b>avant</b> : <b>je ne fais rien</b>.</p>
           </div>
           <div class="fc-card cont">
-            <div class="fc-tag">Les autres (EUR, GBP…) · sessions &amp; pré-open US<small>2 h avant au moins, ou 2 h après</small></div>
-            <p>Le prix doit être dans ma zone <b>au moins 2 h avant la sortie</b>, ou bien <b>2 h après la sortie</b>.</p>
+            <div class="fc-tag">Les autres (EUR, GBP…) · session Londres<small>2 h 10 avant au moins</small></div>
+            <p>Le prix doit être dans ma zone, avec mes confirmations, <b>au moins 2 h 10 avant la sortie</b> des chiffres orange ou rouges.</p>
+          </div>
+          <div class="fc-card cont">
+            <div class="fc-tag">Les taux · Londres<small>1 h 30 après la conférence</small></div>
+            <p>J’attends <b>au moins 1 h 30</b>, conférence de presse incluse : j’exécute donc <b>après elle</b>, quand le bruit est passé.</p>
+          </div>
+          <div class="fc-card cont">
+            <div class="fc-tag">Les autres (EUR, GBP…) · pré-open US<small>2 h 10 avant, ou 2 h / 1 h 30 après</small></div>
+            <p>Prix dans ma zone avec mes confirmations <b>au moins 2 h 10 avant la sortie</b>, ou bien j’attends <b>2 h après</b> pour les <b>rouges</b> et <b>1 h 30 après</b> pour les <b>orange</b>.</p>
+          </div>
+          <div class="fc-card cont">
+            <div class="fc-tag">Les autres (EUR, GBP…) · session US<small>2 h 10 avant, ou 2 h après</small></div>
+            <p>Prix dans ma zone avec mes confirmations <b>au moins 2 h 10 avant la sortie</b>, ou bien j’attends <b>2 h après la sortie</b>.</p>
           </div>
         </div>
 
@@ -1555,11 +1568,13 @@
 
         <div class="fc-sub" style="margin-top:18px;">pour le reste · que faire selon le moment</div>
         <ul class="fc-list">
-          <li><b class="g">Pré-open Londres</b> : prix dans ma zone <b class="g">2 h après la sortie</b> → <b class="g">j’exécute</b>. S’il y est avant → <b class="g">rien pour la session</b>.</li>
-          <li><b class="g">Sessions et pré-open US</b> : prix dans ma zone <b class="g">au moins 2 h avant la sortie</b> → <b class="g">j’exécute</b>.</li>
-          <li><b class="g">Sessions et pré-open US</b> : sinon, j’attends <b class="g">2 h après la sortie</b>.</li>
+          <li><b class="g">Pré-open Londres</b> : prix dans ma zone <b class="g">2 h après la sortie</b> → <b class="g">j’exécute</b> (laisser le bruit passer). S’il y est avant → <b class="g">je ne fais rien</b>.</li>
+          <li><b class="g">Session Londres</b> : prix dans ma zone et confirmations <b class="g">au moins 2 h 10 avant la sortie</b> → <b class="g">j’exécute</b>.</li>
+          <li><b class="g">Taux en Londres</b> : j’attends <b class="g">au moins 1 h 30</b>, conférence de presse incluse, donc <b class="g">après elle</b>.</li>
+          <li><b class="g">Pré-open US</b> : prix dans ma zone et confirmations <b class="g">au moins 2 h 10 avant la sortie</b> → <b class="g">j’exécute</b> ; sinon j’attends <b class="g">2 h après</b> (rouges) ou <b class="g">1 h 30 après</b> (orange).</li>
+          <li><b class="g">Session US</b> : prix dans ma zone et confirmations <b class="g">au moins 2 h 10 avant la sortie</b> → <b class="g">j’exécute</b> ; sinon j’attends <b class="g">2 h après la sortie</b>.</li>
         </ul>
-        <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié ? Très impactante ou non ? Pré-open Londres, session ou pré-open US ? Le timing dépend de la réponse.</div>
+        <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié ? Très impactante ou non ? Pré-open Londres, session Londres, pré-open US ou session US ? Le timing dépend de la réponse. Sans nouvelle impactante, je reste dans la plage <b>6h–19h30 UTC</b>.</div>
       </div>
 
       <!-- 07 RITUEL -->
@@ -1573,7 +1588,7 @@
           <li><i></i><span>Suis-je en <b>impulsion</b> ou en <b>retracement</b> ?</span></li>
           <li><i></i><span>Y a-t-il eu un <b>CISDCon</b> ou un <b>CISDRe</b> ?</span></li>
           <li><i></i><span>Suis-je dans ma <b>killzone</b>, avec mes confirmations d’exécution ?</span></li>
-          <li><i></i><span>Que dit le <b>calendrier fonda</b> du jour : férié, <b>très impactante du dollar</b> (à ne pas trader, 1 h 30) ou autre annonce, EUR et GBP compris (règle des 2 h selon le moment) ?</span></li>
+          <li><i></i><span>Que dit le <b>calendrier fonda</b> du jour : férié, <b>très impactante du dollar</b> (à ne pas trader) ou autre annonce, EUR et GBP compris (2 h 10 avant ou 2 h après selon le moment, 1 h 30 pour les taux) ?</span></li>
         </ul>
         <div class="fc-bubble">Si je ne peux pas répondre à une de ces questions, c’est que je ne suis pas prêt. Dans ce cas, la meilleure position est de ne rien faire.</div>
         <div class="fc-bubble warn"><b>Jamais</b> de trade les <b>jours fériés</b> : le marché est irrationnel. Et <b>jamais d’exécution en Asie sur le gold</b>.</div>
@@ -2095,10 +2110,15 @@
           <div class="reminder-red"><b>Rappel · tous actifs :</b> quand le prix vient <b>avec force</b> sur mes zones S&amp;D du mouvement de base <b>après qu'un narratif macro ou géopolitique a changé</b>, attention : il peut aller faire un <b>CISD</b>. C'est une <b>succession d'événements impactants</b>.</div>
           <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
             • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
-            • <b>Très impactantes · à ne pas trader</b> : uniquement les annonces du <b>dollar</b> : <b>NFP US, IPC US, FOMC minutes, FOMC taux, PCE</b>. Elles peuvent <b>changer la tendance du dollar</b> et donnent la <b>trajectoire du prix pour les prochaines semaines</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
-            • <b>Toutes les autres</b> (annonce éco ou nouvelle, <b>y compris les grosses annonces EUR et GBP</b>, simples nouvelles impactantes pour moi) :<br>
-            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> → j'exécute ; s'il y est avant → <b>rien pour la session</b>.<br>
-            &nbsp;&nbsp;– <b>Sessions et pré-open US</b> : prix dans ma zone <b>au moins 2 h avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
+            • <b>Plage d'exécution</b> : de <b>6h UTC à 19h30 UTC</b>. Les jours ordinaires, pour un actif <b>sans nouvelle impactante</b>, je suis cette plage horaire.<br>
+            • Si le calendrier <b>Forex Factory</b> marque une nouvelle impactante (chiffres <b>orange ou rouges</b>), je suis ces indications :<br>
+            • <b>Très impactantes · à ne pas trader</b> : uniquement les annonces du <b>dollar</b> : <b>NFP US, IPC US, FOMC minutes, FOMC taux, PCE</b>. Car elles peuvent <b>changer la tendance du dollar</b> et donnent la <b>trajectoire du prix pour les prochaines semaines</b>.<br>
+            • <b>Toutes les autres</b> (annonce éco ou nouvelle, <b>y compris les grosses annonces EUR et GBP</b>, simples nouvelles impactantes comme les taux ou déclarations), <b>j'attends que la volatilité s'estompe</b>, <b>au moins 1 h 30 pour les taux</b> à compter de la conférence de presse :<br>
+            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> au moins → j'exécute (laisser le bruit de Londres passer) ; s'il y est avant, <b>ne rien faire</b>.<br>
+            &nbsp;&nbsp;– <b>Session Londres</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute.<br>
+            &nbsp;&nbsp;– <b>Taux en Londres</b> : j'attends <b>au moins 1 h 30</b>, conférence de presse incluse, donc <b>après elle</b>.<br>
+            &nbsp;&nbsp;– <b>Pré-open US</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b> pour les <b>rouges</b>, <b>1 h 30</b> pour les <b>orange</b>.<br>
+            &nbsp;&nbsp;– <b>Session US</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
             </div>
           </details>
           </div>
@@ -2231,10 +2251,15 @@
           <div class="reminder-red"><b>Rappel · tous actifs :</b> quand le prix vient <b>avec force</b> sur mes zones S&amp;D du mouvement de base <b>après qu'un narratif macro ou géopolitique a changé</b>, attention : il peut aller faire un <b>CISD</b>. C'est une <b>succession d'événements impactants</b>.</div>
           <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
             • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
-            • <b>Très impactantes · à ne pas trader</b> : uniquement les annonces du <b>dollar</b> : <b>NFP US, IPC US, FOMC minutes, FOMC taux, PCE</b>. Elles peuvent <b>changer la tendance du dollar</b> et donnent la <b>trajectoire du prix pour les prochaines semaines</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
-            • <b>Toutes les autres</b> (annonce éco ou nouvelle, <b>y compris les grosses annonces EUR et GBP</b>, simples nouvelles impactantes pour moi) :<br>
-            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> → j'exécute ; s'il y est avant → <b>rien pour la session</b>.<br>
-            &nbsp;&nbsp;– <b>Sessions et pré-open US</b> : prix dans ma zone <b>au moins 2 h avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
+            • <b>Plage d'exécution</b> : de <b>6h UTC à 19h30 UTC</b>. Les jours ordinaires, pour un actif <b>sans nouvelle impactante</b>, je suis cette plage horaire.<br>
+            • Si le calendrier <b>Forex Factory</b> marque une nouvelle impactante (chiffres <b>orange ou rouges</b>), je suis ces indications :<br>
+            • <b>Très impactantes · à ne pas trader</b> : uniquement les annonces du <b>dollar</b> : <b>NFP US, IPC US, FOMC minutes, FOMC taux, PCE</b>. Car elles peuvent <b>changer la tendance du dollar</b> et donnent la <b>trajectoire du prix pour les prochaines semaines</b>.<br>
+            • <b>Toutes les autres</b> (annonce éco ou nouvelle, <b>y compris les grosses annonces EUR et GBP</b>, simples nouvelles impactantes comme les taux ou déclarations), <b>j'attends que la volatilité s'estompe</b>, <b>au moins 1 h 30 pour les taux</b> à compter de la conférence de presse :<br>
+            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> au moins → j'exécute (laisser le bruit de Londres passer) ; s'il y est avant, <b>ne rien faire</b>.<br>
+            &nbsp;&nbsp;– <b>Session Londres</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute.<br>
+            &nbsp;&nbsp;– <b>Taux en Londres</b> : j'attends <b>au moins 1 h 30</b>, conférence de presse incluse, donc <b>après elle</b>.<br>
+            &nbsp;&nbsp;– <b>Pré-open US</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b> pour les <b>rouges</b>, <b>1 h 30</b> pour les <b>orange</b>.<br>
+            &nbsp;&nbsp;– <b>Session US</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
             </div>
           </details>
           </div>
@@ -2305,10 +2330,15 @@
           <div class="reminder-red" id="revHoursReminder" style="display:none;"></div>
           <div class="reminder-red"><b>Timing d'exécution · calendrier fonda</b> (impact · nature · moment) :<br>
             • <b>Jour férié</b> = pas de trade : le marché est irrationnel et <b>les zones sont fragiles</b>.<br>
-            • <b>Très impactantes · à ne pas trader</b> : uniquement les annonces du <b>dollar</b> : <b>NFP US, IPC US, FOMC minutes, FOMC taux, PCE</b>. Elles peuvent <b>changer la tendance du dollar</b> et donnent la <b>trajectoire du prix pour les prochaines semaines</b> : j'attends que la volatilité s'estompe, <b>au moins 1 h 30</b>.<br>
-            • <b>Toutes les autres</b> (annonce éco ou nouvelle, <b>y compris les grosses annonces EUR et GBP</b>, simples nouvelles impactantes pour moi) :<br>
-            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> → j'exécute ; s'il y est avant → <b>rien pour la session</b>.<br>
-            &nbsp;&nbsp;– <b>Sessions et pré-open US</b> : prix dans ma zone <b>au moins 2 h avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
+            • <b>Plage d'exécution</b> : de <b>6h UTC à 19h30 UTC</b>. Les jours ordinaires, pour un actif <b>sans nouvelle impactante</b>, je suis cette plage horaire.<br>
+            • Si le calendrier <b>Forex Factory</b> marque une nouvelle impactante (chiffres <b>orange ou rouges</b>), je suis ces indications :<br>
+            • <b>Très impactantes · à ne pas trader</b> : uniquement les annonces du <b>dollar</b> : <b>NFP US, IPC US, FOMC minutes, FOMC taux, PCE</b>. Car elles peuvent <b>changer la tendance du dollar</b> et donnent la <b>trajectoire du prix pour les prochaines semaines</b>.<br>
+            • <b>Toutes les autres</b> (annonce éco ou nouvelle, <b>y compris les grosses annonces EUR et GBP</b>, simples nouvelles impactantes comme les taux ou déclarations), <b>j'attends que la volatilité s'estompe</b>, <b>au moins 1 h 30 pour les taux</b> à compter de la conférence de presse :<br>
+            &nbsp;&nbsp;– <b>Pré-open Londres</b> : prix dans ma zone <b>2 h après la sortie</b> au moins → j'exécute (laisser le bruit de Londres passer) ; s'il y est avant, <b>ne rien faire</b>.<br>
+            &nbsp;&nbsp;– <b>Session Londres</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute.<br>
+            &nbsp;&nbsp;– <b>Taux en Londres</b> : j'attends <b>au moins 1 h 30</b>, conférence de presse incluse, donc <b>après elle</b>.<br>
+            &nbsp;&nbsp;– <b>Pré-open US</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b> pour les <b>rouges</b>, <b>1 h 30</b> pour les <b>orange</b>.<br>
+            &nbsp;&nbsp;– <b>Session US</b> : prix dans ma zone et confirmations <b>au moins 2 h 10 avant la sortie</b> → j'exécute ; sinon j'attends <b>2 h après la sortie</b>.</div>
           <div class="reminder-red">Si mes conditions ne sont pas remplies : <b>je laisse le prix suivre son cours</b>, peu importe l'état du compte. Pas de FOMO.</div>
           <div class="section-label">checklist reversal</div>
           <div class="form-grid">
@@ -4564,7 +4594,7 @@
     $("asiaReminder").innerHTML = pr === "XAUUSD"
       ? "Rappel : <b>l'exécution est interdite en Asie sur l'or (XAUUSD)</b>."
       : "Rappel : ne jamais exécuter durant l'Asian session.";
-    var EXEC_TXT = "à 18h UTC, hors jours d'annonces très impactantes du dollar.";
+    var EXEC_TXT = "à 19h30 UTC. Jours ordinaires sans nouvelle impactante : je suis cette plage ; sinon je suis le timing du calendrier Forex Factory (voir Narratif &amp; actualité). Aucune exécution les jours d'annonces très impactantes du dollar.";
     var HOURS_TXT = {
       NASDAQ: "Rappel NASDAQ · plage horaire killzone : de 14h UTC à 18h UTC, hors jours d'annonces très impactantes du dollar.",
       EURUSD: "Rappel " + pr + " · plage horaire killzone : de 8h UTC à 18h UTC, hors jours d'annonces très impactantes du dollar.",
@@ -4572,10 +4602,10 @@
       XAUUSD: "Rappel " + pr + " · plage horaire killzone : de 00h à 02h UTC, puis de 8h UTC à 18h UTC, hors jours d'annonces très impactantes du dollar."
     };
     var EXEC_RANGE = {
-      NASDAQ: "Plage horaire exécution : exécuter depuis 6h UTC (pré-session de Londres) " + EXEC_TXT,
-      EURUSD: "Plage horaire exécution : exécuter depuis 6h UTC (pré-session de Londres) " + EXEC_TXT,
-      GBPUSD: "Plage horaire exécution : exécuter depuis 6h UTC (pré-session de Londres) " + EXEC_TXT,
-      XAUUSD: "Plage horaire exécution : de 00h à 02h UTC, puis exécuter depuis 6h UTC (pré-session de Londres) " + EXEC_TXT
+      NASDAQ: "Plage horaire exécution : de 6h UTC (pré-session de Londres) " + EXEC_TXT,
+      EURUSD: "Plage horaire exécution : de 6h UTC (pré-session de Londres) " + EXEC_TXT,
+      GBPUSD: "Plage horaire exécution : de 6h UTC (pré-session de Londres) " + EXEC_TXT,
+      XAUUSD: "Plage horaire exécution : de 00h à 02h UTC, puis de 6h UTC (pré-session de Londres) " + EXEC_TXT
     };
     var RANGE_RULE_TXT = " Pour tous les actifs : la bougie qui déclenche l'OB (celle qui récupère la liquidité) doit impérativement se situer dans tes plages horaires (killzones). Pour un FVG, une seule bougie dans la killzone suffit ; si toutes ses bougies sont en dehors, il n'est pas prenable.";
     $("hoursReminder").innerHTML = HOURS_TXT[pr] ? HOURS_TXT[pr] + RANGE_RULE_TXT + (EXEC_RANGE[pr] ? "<br>" + EXEC_RANGE[pr] : "") : "";
