@@ -610,6 +610,30 @@
   .fc-bubble.warn::before{color:var(--gold); content:"garde-fou";}
   .fc-bubble.warn::after{background:rgba(200,155,74,0.09); border-left-color:rgba(200,155,74,0.55);}
   .fc-bubble b{color:var(--gold); font-weight:600;}
+  /* zone trap · schéma HUD */
+  .tz-hud{position:relative; margin:16px 0 8px; max-width:720px; border:1px solid rgba(79,214,230,0.28); border-radius:4px; background:radial-gradient(120% 140% at 12% 0%, rgba(79,214,230,0.08), rgba(11,13,14,0.0) 55%), #0A0D0F; box-shadow:0 0 0 1px rgba(0,0,0,.4) inset, 0 0 28px rgba(79,214,230,0.07); overflow:hidden;}
+  .tz-hud::before,.tz-hud::after{content:""; position:absolute; width:14px; height:14px; border:2px solid #4FD6E6; opacity:.85; pointer-events:none;}
+  .tz-hud::before{left:6px; top:6px; border-right:0; border-bottom:0;}
+  .tz-hud::after{right:6px; bottom:6px; border-left:0; border-top:0;}
+  .tz-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 16px 8px; font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#4FD6E6; border-bottom:1px solid rgba(79,214,230,0.16);}
+  .tz-bar i{display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#4FD6E6; box-shadow:0 0 8px #4FD6E6; animation:tzBlink 1.8s ease-in-out infinite;}
+  .tz-bar span:last-child{color:var(--text-faint);}
+  .tz-svg{display:block; width:100%; height:auto;}
+  .tz-svg text{font-family:var(--mono);}
+  .tz-draw{stroke-dasharray:1; stroke-dashoffset:1; animation:tzDraw 2.2s cubic-bezier(.4,.1,.2,1) .2s forwards;}
+  .tz-fade{opacity:0; animation:tzFade .8s ease 1.9s forwards;}
+  .tz-fade2{opacity:0; animation:tzFade .8s ease 2.6s forwards;}
+  .tz-scan{animation:tzScan 3.6s linear infinite;}
+  .tz-pulse{transform-box:fill-box; transform-origin:center; animation:tzPulse 1.9s ease-out infinite;}
+  .tz-legend{display:flex; flex-wrap:wrap; gap:8px 18px; padding:10px 16px 13px; border-top:1px solid rgba(79,214,230,0.16); font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--text-dim);}
+  .tz-legend span{display:inline-flex; align-items:center; gap:7px;}
+  .tz-legend em{display:inline-block; width:14px; height:3px; border-radius:2px; font-style:normal;}
+  @keyframes tzDraw{to{stroke-dashoffset:0;}}
+  @keyframes tzFade{to{opacity:1;}}
+  @keyframes tzScan{0%{transform:translateX(-60px); opacity:0;} 15%{opacity:.9;} 85%{opacity:.9;} 100%{transform:translateX(330px); opacity:0;}}
+  @keyframes tzPulse{0%{transform:scale(.6); opacity:.9;} 100%{transform:scale(2.6); opacity:0;}}
+  @keyframes tzBlink{50%{opacity:.25;}}
+  @media (prefers-reduced-motion: reduce){ .tz-draw{animation:none; stroke-dashoffset:0;} .tz-fade,.tz-fade2{animation:none; opacity:1;} .tz-scan,.tz-pulse,.tz-bar i{animation:none;} .tz-scan{opacity:0;} }
   .fc-ritual{margin:14px 0 0; max-width:680px; background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:6px 0;}
   .fc-ritual li{list-style:none; display:flex; gap:12px; align-items:flex-start; padding:11px 16px; font-size:13.5px; line-height:1.5; color:var(--text); cursor:pointer; user-select:none; border-bottom:1px solid var(--border-soft);}
   .fc-ritual li:last-child{border-bottom:0;}
@@ -1421,9 +1445,110 @@
         <div class="fc-bubble">Quand je suis perdu sur un petit mouvement, je zoome en arrière : <b>où est ma tendance de base, où sont mes points clés ?</b> La réponse est presque toujours là.</div>
       </div>
 
-      <!-- 03 MOUVEMENTS DE BASE -->
+      <!-- 03 ZONE TRAP -->
       <div class="fc-step">
         <div class="fc-node"><span>03</span></div>
+        <h3>Zone trap</h3>
+        <div class="fc-sub">tant que le BOS n’est pas effectif, je suis toujours dans le trap</div>
+        <div class="tz-hud">
+          <div class="tz-bar"><span><i></i>schéma · zone trap</span><span>structure · prix · OTE</span></div>
+          <svg class="tz-svg" viewBox="0 0 760 340" role="img" aria-label="Schéma de la zone trap : structure précédente en orange, prix en rouge, zone trap en cyan entre le creux du retracement et l’OTE">
+            <defs>
+              <pattern id="tzGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#4FD6E6" stroke-opacity=".07" stroke-width="1"/></pattern>
+              <pattern id="tzHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#4FD6E6" stroke-opacity=".32" stroke-width="2"/></pattern>
+              <linearGradient id="tzZone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FD6E6" stop-opacity=".22"/><stop offset="1" stop-color="#4FD6E6" stop-opacity=".05"/></linearGradient>
+              <linearGradient id="tzScanG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4FD6E6" stop-opacity="0"/><stop offset=".5" stop-color="#4FD6E6" stop-opacity=".55"/><stop offset="1" stop-color="#4FD6E6" stop-opacity="0"/></linearGradient>
+              <filter id="tzGlowR" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="tzGlowS" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <clipPath id="tzClip"><rect x="268" y="200" width="320" height="39"/></clipPath>
+            </defs>
+            <rect width="760" height="340" fill="url(#tzGrid)"/>
+
+            <!-- zone trap -->
+            <rect x="268" y="200" width="320" height="39" fill="url(#tzZone)"/>
+            <rect x="268" y="200" width="320" height="39" fill="url(#tzHatch)"/>
+            <g clip-path="url(#tzClip)"><rect class="tz-scan" x="268" y="200" width="60" height="39" fill="url(#tzScanG)"/></g>
+            <path d="M262 172 Q264 196 284 196 L574 196 Q592 196 590 168" fill="none" stroke="#4FD6E6" stroke-width="2.6" stroke-linecap="round" filter="url(#tzGlowS)"/>
+            <text x="428" y="224" text-anchor="middle" font-size="12" letter-spacing="5" fill="#4FD6E6" font-weight="700">ZONE TRAP</text>
+
+            <!-- structure précédente (orange) -->
+            <g stroke="#F5A623" stroke-width="2.4" stroke-linecap="round" fill="none" filter="url(#tzGlowS)">
+              <path class="tz-draw" pathLength="1" d="M52 286 L196 128"/>
+              <path d="M196 120 L254 120"/>
+              <path d="M50 300 L110 300"/>
+            </g>
+            <path class="tz-draw" pathLength="1" d="M150 239 L648 239" stroke="#F5A623" stroke-width="2.4" stroke-linecap="round" fill="none" filter="url(#tzGlowS)"/>
+            <text x="262" y="113" font-size="9.5" letter-spacing="2" fill="#F5A623" fill-opacity=".85">HAUT</text>
+            <text x="116" y="304" font-size="9.5" letter-spacing="2" fill="#F5A623" fill-opacity=".85">BAS</text>
+            <text x="654" y="243" font-size="10.5" letter-spacing="2" fill="#F5A623" font-weight="700">OTE</text>
+            <text x="22" y="188" font-size="9.5" letter-spacing="1.5" fill="#F5A623" fill-opacity=".85">STRUCTURE</text>
+            <text x="22" y="201" font-size="9.5" letter-spacing="1.5" fill="#F5A623" fill-opacity=".85">PRÉCÉDENTE</text>
+
+            <!-- sortie valide (fantôme) -->
+            <path class="tz-fade2" d="M268 194 L316 238 L374 148 L428 66 L478 34" fill="none" stroke="#6FE3A0" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" filter="url(#tzGlowS)"/>
+            <g class="tz-fade2">
+              <circle cx="316" cy="238" r="5" fill="#6FE3A0"/>
+              <circle class="tz-pulse" cx="316" cy="238" r="5" fill="none" stroke="#6FE3A0" stroke-width="1.6"/>
+              <text x="494" y="30" font-size="10.5" letter-spacing="1.5" fill="#6FE3A0" font-weight="700">BOS EFFECTIF</text>
+              <text x="494" y="44" font-size="9.5" fill="#6FE3A0" fill-opacity=".8">touche la ligne / OTE, puis nouveau BOS</text>
+            </g>
+
+            <!-- prix (rouge) -->
+            <path class="tz-draw" pathLength="1" d="M64 296 L228 126 L236 152 L250 182 L268 194 L292 150 L318 100 L346 62 L366 34" fill="none" stroke="#FF5A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tzGlowR)"/>
+            <g class="tz-fade">
+              <circle cx="366" cy="34" r="5" fill="#FF5A4D"/>
+              <circle class="tz-pulse" cx="366" cy="34" r="5" fill="none" stroke="#FF5A4D" stroke-width="1.6"/>
+              <text x="354" y="30" text-anchor="end" font-size="10.5" letter-spacing="1.5" fill="#FF5A4D" font-weight="700">BOS NON EFFECTIF</text>
+              <text x="354" y="44" text-anchor="end" font-size="9.5" fill="#FF5A4D" fill-opacity=".85">encore en zone trap</text>
+            </g>
+            <text x="68" y="318" font-size="9.5" letter-spacing="2" fill="#FF5A4D" fill-opacity=".9">PRIX</text>
+          </svg>
+          <div class="tz-legend">
+            <span><em style="background:#FF5A4D;box-shadow:0 0 8px #FF5A4D"></em>le prix</span>
+            <span><em style="background:#F5A623;box-shadow:0 0 8px #F5A623"></em>structure précédente (haut → bas) et son OTE</span>
+            <span><em style="background:#4FD6E6;box-shadow:0 0 8px #4FD6E6"></em>zone trap</span>
+            <span><em style="background:#6FE3A0;box-shadow:0 0 8px #6FE3A0"></em>sortie valide</span>
+          </div>
+        </div>
+        <p style="margin-top:14px;">Sur le schéma, en <b class="r">rouge</b> le prix ; en <b style="color:#F5A623">orange</b> la <b>structure précédente</b>, délimitée de haut en bas, avec en son milieu son <b>OTE</b> ; en <b style="color:#4FD6E6">cyan</b> la <b>zone trap</b>.</p>
+        <div class="fc-sub" style="margin-top:18px;">comment sortir de la zone trap</div>
+        <ol class="fc-seq">
+          <li><b>Le prix fait un BOS qui n’est pas effectif</b> : je suis en zone trap</li>
+          <li><b>Pour en sortir</b> : le prix doit revenir <b>au moins toucher la ligne orange</b>, ou sinon <b>aller en OTE</b> et <b>refaire un BOS à nouveau</b></li>
+          <li><b>Tant que cela ne se fait pas</b> : nous sommes toujours en zone trap</li>
+        </ol>
+        <div class="fc-bubble warn">Un BOS fait <b>sans être revenu</b> toucher la ligne orange ou l’OTE ne me sort pas du trap : <b>« Potentiellement » n’est pas « acquis ».</b></div>
+
+        <div class="fc-sub" style="margin-top:18px;">où j’utilise ce concept</div>
+        <div class="fc-grid">
+          <div class="fc-card ret">
+            <div class="fc-tag">Entrées en retracement<small>zone trap</small></div>
+            <p>La zone trap doit être <b>totalement liquidée</b> avant de confirmer. Le CHOCHRe se fait <b>uniquement sur un trap</b> et reste <b>exécuté en OTE</b>.</p>
+          </div>
+          <div class="fc-card cont">
+            <div class="fc-tag">Analyse de structure<small>mouvements de base</small></div>
+            <p>Je regarde si je suis encore en zone trap <b>avant de rentrer sur un mouvement de base</b>.</p>
+          </div>
+        </div>
+
+        <div class="fc-sub" style="margin-top:18px;">rappels · tout ce qui touche aux traps</div>
+        <div class="fc-bubble">Le BOS me donne les <b>extrémités de la structure précédente</b> : il <b>délimite l’OTE</b>, me permet d’<b>anticiper les traps</b> et <b>verrouille le point qui rendra le CISDRe effectif</b>. Il me dit aussi si la <b>zone de S&amp;D est éligible</b> : attention aux zones trap.</div>
+        <div class="fc-bubble">Un trap est <b>effectif</b> si le BOS me montre que <b>le plus bas de la prochaine structure n’a pas été en OTE</b> (le plus haut, en baissier). En gros, <b>le BOS trap me dit où est la zone trap</b>.</div>
+        <div class="fc-bubble">Les traps sont considérés comme des <b>structures après leur BOS</b>.</div>
+        <div class="fc-bubble warn"><b>Aucun trade sur un trap.</b> Zones annexes : <b>uniquement les structures hors trap</b>, ni après un CISDCon, ni après un CISDRe, <b>tant que le prix ne me fait que des traps</b>.</div>
+        <div class="fc-bubble warn"><b>Sortie du trap = CISDCon (BOS) n+1</b>, un BOS éligible du dernier BOS avant le trap. Tant que le prix n’en est pas sorti, <b>la structure précédente reste la référence</b>.</div>
+        <div class="fc-bubble warn"><b>Rappel CISDRe :</b> tant que le CISD libère des traps sans faire de <b>nouveau swing high ou low éligible</b>, la tendance n’est pas encore effective : attention à ce que le marché refasse un <b class="r">CISDRe</b>.</div>
+        <div class="fc-bubble">Le <b>CHOCHRe</b> se fait <b>uniquement sur un trap</b>, il doit toujours être <b>complet</b> et il est <b>toujours exécuté en OTE</b>. Le retracement n’est <b>effectif qu’après que tous les traps ont été libérés</b>.</div>
+        <div class="fc-bubble">CHOCHRe effectif · haussier : le prix <b>clôture sous le dernier bas</b> de la zone trap totalement liquidée ; baissier : il <b>clôture au-dessus du dernier haut</b>.</div>
+        <div class="fc-bubble warn">Retracement : la <b>zone trap doit être totalement liquidée</b> (pas à moitié), puis j’attends les <b>zones d’exécution</b> : <b>de base</b>, en <b>reversal de retracement</b> ou celle de la <b>continuation de tendance</b>.</div>
+        <div class="fc-bubble">Reversal · confirmations : <b>BB d’un OB 5 étoiles</b> ayant formé (ou liquidé) un trap, vérifier que le prix <b>n’a pas liquidé la zone trap</b>, puis <b>BOS du trap</b>, <b>zone trap totalement liquidée</b> et zones d’exécution.</div>
+        <div class="fc-bubble warn">Sur les <b>impulsions</b>, éviter de trader les <b>traps d’impulsions</b> : ne pas rentrer à nouveau sur des zones de S&amp;D libérées sans tous les bons critères.</div>
+        <div class="fc-bubble warn">« <b>Potentiellement</b> » n’est pas « <b>acquis</b> » : tant que je suis en zone trap, rien ne change.</div>
+      </div>
+
+      <!-- 04 MOUVEMENTS DE BASE -->
+      <div class="fc-step">
+        <div class="fc-node"><span>04</span></div>
         <h3>Les mouvements de base</h3>
         <div class="fc-sub">les quatre temps, dans l’ordre</div>
         <div class="fc-ideal">
@@ -1464,25 +1589,25 @@
         <div class="fc-bubble warn">Tant que le prix n’est pas sorti du trap par ce BOS n+1, rien ne change : pas de trade sur le trap, et la structure précédente reste la référence. <b>« Potentiellement » n’est pas « acquis ».</b></div>
       </div>
 
-      <!-- 04 IMPULSIONS -->
+      <!-- 05 IMPULSIONS -->
       <div class="fc-step">
-        <div class="fc-node"><span>04</span></div>
+        <div class="fc-node"><span>05</span></div>
         <h3>Sous-tendance 1 · les impulsions</h3>
         <div class="fc-sub">sous-mouvements de base · les règles changent</div>
         <ol class="fc-seq">
-          <li><b>Le prix va dans une zone de S&amp;D sans la liquider</b></li>
-          <li><b>Il délivre de nouvelles zones de S&amp;D</b> (OB et FVG) tout en faisant un nouveau BOS</li>
-          <li><b>J’attends qu’il revienne chercher ces zones</b>, plus bas ou plus haut</li>
-          <li><b>Plus tard, il délivre un OB en killzone</b> : je me place sur l’OB et je vise le BOS</li>
+          <li><b>Confirmer que le prix soit au moins revenu à l’équilibre de la précédente structure</b> : 50 % du fibo, ou en OTE à défaut</li>
+          <li><b>Le prix a délivré un OB et un FVG</b>, tous en killzone et <b>non mitigés</b></li>
+          <li><b>Le prix fait un OB englobant</b> en killzone</li>
+          <li><b>Je rentre sur l’OB</b> et je vais chercher le <b>BOS de ce dernier</b></li>
         </ol>
         <div class="fc-stop"><span class="fc-ico">STOP</span><span><b>Impossible de prendre des impulsions en CISDRe</b>, sauf en <b>OTE sur le mouvement de base</b>.</span></div>
         <div class="fc-bubble warn">Sur les impulsions, <b>éviter de trader les traps d’impulsions</b> : ne pas rentrer à nouveau sur des zones de S&amp;D qui ont été libérées sans tous les bons critères.</div>
         <div class="fc-bubble warn">Un CISDCon confirme la continuation, mais il ne m’autorise pas à entrer partout. Je ne cours pas après une impulsion : j’attends ma zone, ma killzone et mes confirmations d’exécution.</div>
       </div>
 
-      <!-- 05 RETRACEMENTS -->
+      <!-- 06 RETRACEMENTS -->
       <div class="fc-step">
-        <div class="fc-node"><span>05</span></div>
+        <div class="fc-node"><span>06</span></div>
         <h3>Sous-tendance 2 · les retracements</h3>
         <div class="fc-sub">même config : AMD, zone et 50 % du fibo</div>
         <p>Pour confirmer, <b class="g">les traps sont considérés comme des structures après leur BOS</b>. Le CHOCHRe se fait donc <b class="g">uniquement sur un trap</b> : c’est lui qui <b class="g">annonce le retracement</b>, et il est <b class="g">toujours exécuté en OTE</b>.</p>
@@ -1498,11 +1623,11 @@
         </div>
         <div class="fc-sub" style="margin-top:18px;">la ligne à suivre</div>
         <ol class="fc-seq">
-          <li><b>Attendre le CISDCon</b></li>
-          <li><b>Repérer le trap</b> et sa structure</li>
-          <li><b>Liquidation du trap</b> (CHOCHRe)</li>
-          <li><b>Zone repérée</b></li>
-          <li><b>AMD effectif</b></li>
+          <li><b>Attendre le CISDCon (BOS)</b> de la structure précédente</li>
+          <li><b>Repérer la zone trap</b> et sa structure</li>
+          <li><b>Liquidation effective de la zone trap</b> (CHOCHRe) · étapes de liquidation : voir confirmation</li>
+          <li><b>Zone de S&amp;D en killzone</b> repérée</li>
+          <li><b>AMD effectif</b> : le prix n’est pas encore revenu à l’équilibre de la précédente structure, j’entre et je vais chercher les <b>50 % du fibo</b> (l’équilibre en question)</li>
         </ol>
         <div class="fc-bubble warn">Quand le prix délivre une <b>zone trap</b> en faisant un <b>BOS trap</b>, la <b>zone trap doit être totalement liquidée</b>. J’attends ensuite les <b>zones d’exécution</b> : <b>de base</b>, en <b>reversal de retracement</b> ou celle de la <b>continuation de tendance</b>.</div>
         <div class="fc-bubble"><b>NB :</b> un trap est effectif si le BOS nous montre que <b>le plus bas de la prochaine structure n’a pas été en OTE</b> (le plus haut, en baissier). En gros, <b>le BOS trap nous dit où est la zone trap</b>.</div>
@@ -1513,9 +1638,9 @@
         <div class="fc-bubble warn">Gestion sur un retracement : <b>le même % qu’en tendance</b>, réparti en <b>3 lots</b> (60/20/20 sur 1 %, 70/15/15 sur 1,5 %). Lot 1 clôturé à 1:1 (TradingView), lot 2 pour la protection Asian, lot 3 suit le mouvement jusqu’au bout, target 50 % du fibo.</div>
       </div>
 
-      <!-- 06 TIMING FONDA -->
+      <!-- 07 TIMING FONDA -->
       <div class="fc-step">
-        <div class="fc-node"><span>06</span></div>
+        <div class="fc-node"><span>07</span></div>
         <h3>Timing d’exécution · calendrier fonda</h3>
         <div class="fc-sub">la structure me dit où, le calendrier fonda me dit quand</div>
         <div class="fc-bubble"><b>Plage d’exécution</b> : de <b>6h UTC à 19h30 UTC</b>. Les jours ordinaires, pour un actif <b>sans nouvelle impactante</b>, je suis cette plage horaire. Si le calendrier <b>Forex Factory</b> marque une nouvelle impactante (chiffres <b>orange ou rouges</b>), je suis les indications ci-dessous.</div>
@@ -1577,9 +1702,9 @@
         <div class="fc-bubble warn">Avant chaque exécution, je regarde le <b>calendrier fonda du jour</b> : férié ? Très impactante ou non ? Pré-open Londres, session Londres, pré-open US ou session US ? Le timing dépend de la réponse. Sans nouvelle impactante, je reste dans la plage <b>6h–19h30 UTC</b>.</div>
       </div>
 
-      <!-- 07 RITUEL -->
+      <!-- 08 RITUEL -->
       <div class="fc-step">
-        <div class="fc-node"><span>07</span></div>
+        <div class="fc-node"><span>08</span></div>
         <h3>Le rituel du jour</h3>
         <div class="fc-sub">six questions avant de toucher une exécution (clique pour cocher)</div>
         <ul class="fc-ritual" id="fcRitual">
